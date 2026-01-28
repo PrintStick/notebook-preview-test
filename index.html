@@ -1,2329 +1,2222 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2822
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
-{\colortbl;\red255\green255\blue255;\red15\green112\blue1;\red255\green255\blue255;}
-{\*\expandedcolortbl;;\cssrgb\c0\c50196\c0;\cssrgb\c100000\c100000\c100000;}
-\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\deftab720
-\pard\pardeftab720\partightenfactor0
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+    /* Reset and namespace all styles under .notebook-builder */
+    .notebook-builder,
+    .notebook-builder *,
+    .notebook-builder *::before,
+    .notebook-builder *::after {
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+    
+    .notebook-builder {
+      min-height: 100vh !important;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+      font-family: 'Inter', system-ui, sans-serif !important;
+      padding: 1.5rem !important;
+      color: white !important;
+      line-height: 1.5 !important;
+    }
+    
+    .notebook-builder .nb-container {
+      max-width: 1400px !important;
+      margin: 0 auto !important;
+    }
+    
+    .notebook-builder header {
+      text-align: center !important;
+      margin-bottom: 1.5rem !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    
+    .notebook-builder header h1 {
+      font-family: 'Playfair Display', serif !important;
+      font-size: 2.5rem !important;
+      font-weight: 700 !important;
+      color: white !important;
+      margin-bottom: 0.5rem !important;
+      letter-spacing: 2px !important;
+      background: transparent !important;
+      border: none !important;
+      text-transform: none !important;
+    }
+    
+    .notebook-builder header p {
+      color: rgba(255, 255, 255, 0.5) !important;
+      font-size: 0.85rem !important;
+      letter-spacing: 3px !important;
+      text-transform: uppercase !important;
+      background: transparent !important;
+    }
+    
+    .notebook-builder .nb-main-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1.5rem !important;
+    }
+    
+    @media (max-width: 1024px) {
+      .notebook-builder .nb-main-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    
+    .notebook-builder .nb-glass-panel {
+      background: rgba(255, 255, 255, 0.03) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 16px !important;
+      padding: 1rem !important;
+    }
+    
+    .notebook-builder .nb-section {
+      margin-bottom: 1rem !important;
+    }
+    
+    .notebook-builder .nb-section-title {
+      font-family: 'Playfair Display', serif !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+      margin-bottom: 0.75rem !important;
+      letter-spacing: 0.5px !important;
+      background: transparent !important;
+      border: none !important;
+      text-transform: none !important;
+    }
+    
+    .notebook-builder .nb-label {
+      font-size: 0.75rem !important;
+      color: rgba(255, 255, 255, 0.6) !important;
+      margin-bottom: 0.35rem !important;
+      display: block !important;
+      background: transparent !important;
+    }
+    
+    .notebook-builder .nb-input,
+    .notebook-builder .nb-select {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 8px !important;
+      color: white !important;
+      padding: 8px 12px !important;
+      transition: all 0.3s ease !important;
+      width: 100% !important;
+      font-size: 0.8rem !important;
+      font-family: 'Inter', system-ui, sans-serif !important;
+      height: auto !important;
+      min-height: 36px !important;
+    }
+    
+    .notebook-builder .nb-input:focus,
+    .notebook-builder .nb-select:focus {
+      outline: none !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+    }
+    
+    .notebook-builder .nb-select {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 8L1 3h10z'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 12px center !important;
+      padding-right: 36px !important;
+      cursor: pointer !important;
+    }
+    
+    .notebook-builder .nb-select option {
+      background: #1a1a2e !important;
+      color: white !important;
+      padding: 10px !important;
+    }
+    
+    .notebook-builder .nb-grid-2 {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1rem !important;
+    }
+    
+    .notebook-builder .nb-grid-3 {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 0.75rem !important;
+    }
+    
+    .notebook-builder .nb-color-input-group {
+      display: flex !important;
+      gap: 0.75rem !important;
+      align-items: center !important;
+    }
+    
+    .notebook-builder .nb-color-swatch {
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      min-height: 36px !important;
+      border-radius: 10px !important;
+      cursor: pointer !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+      border: 2px solid rgba(255, 255, 255, 0.2) !important;
+      padding: 0 !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+    }
+    
+    .notebook-builder .nb-color-swatch::-webkit-color-swatch-wrapper {
+      padding: 0 !important;
+    }
+    
+    .notebook-builder .nb-color-swatch::-webkit-color-swatch {
+      border: none !important;
+      border-radius: 8px !important;
+    }
+    
+    .notebook-builder .nb-color-swatch::-moz-color-swatch {
+      border: none !important;
+      border-radius: 8px !important;
+    }
+    
+    .notebook-builder .nb-color-swatch:hover {
+      transform: scale(1.1) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    .notebook-builder .nb-preset-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 0.5rem !important;
+      margin-bottom: 1rem !important;
+    }
+    
+    .notebook-builder .nb-preset-card {
+      padding: 8px !important;
+      border-radius: 10px !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 2px solid transparent !important;
+    }
+    
+    .notebook-builder .nb-preset-card:hover {
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+    
+    .notebook-builder .nb-preset-card.active {
+      border-color: rgba(255, 255, 255, 0.4) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+    }
+    
+    .notebook-builder .nb-preset-colors {
+      display: flex !important;
+      gap: 3px !important;
+      justify-content: center !important;
+    }
+    
+    .notebook-builder .nb-preset-color {
+      width: 18px !important;
+      height: 18px !important;
+      border-radius: 6px !important;
+    }
+    
+    .notebook-builder .nb-custom-colors {
+      display: flex !important;
+      gap: 1rem !important;
+    }
+    
+    .notebook-builder .nb-custom-color-item {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 0.35rem !important;
+    }
+    
+    .notebook-builder .nb-hex-input {
+      width: 70px !important;
+      padding: 4px 6px !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 6px !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-size: 0.7rem !important;
+      font-family: 'Courier New', monospace !important;
+      text-align: center !important;
+      text-transform: uppercase !important;
+    }
+    
+    .notebook-builder .nb-hex-input:focus {
+      outline: none !important;
+      border-color: rgba(102, 126, 234, 0.5) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+    }
+    
+    .notebook-builder .nb-custom-color-label {
+      color: rgba(255, 255, 255, 0.5) !important;
+      font-size: 0.6875rem !important;
+    }
+    
+    .notebook-builder .nb-tab-labels-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 0.75rem !important;
+    }
+    
+    .notebook-builder .nb-tab-label-item {
+      display: block !important;
+    }
+    
+    .notebook-builder .nb-tab-label-item label {
+      font-size: 0.75rem !important;
+      color: rgba(255, 255, 255, 0.6) !important;
+      margin-bottom: 0.25rem !important;
+      display: block !important;
+      background: transparent !important;
+    }
+    
+    .notebook-builder .nb-style-toggles {
+      display: flex !important;
+      gap: 0.5rem !important;
+    }
+    
+    .notebook-builder .nb-toggle-btn {
+      display: inline-flex !important;
+      cursor: pointer !important;
+    }
+    
+    .notebook-builder .nb-toggle-btn input {
+      display: none !important;
+    }
+    
+    .notebook-builder .nb-toggle-label {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 36px !important;
+      height: 36px !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      border-radius: 8px !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+      font-size: 1rem !important;
+      transition: all 0.2s ease !important;
+    }
+    
+    .notebook-builder .nb-toggle-btn input:checked + .nb-toggle-label {
+      background: rgba(102, 126, 234, 0.5) !important;
+      border-color: rgba(102, 126, 234, 0.8) !important;
+      color: white !important;
+    }
+    
+    .notebook-builder .nb-toggle-label:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+    }
+    
+    .notebook-builder .nb-export-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      border: none !important;
+      border-radius: 14px !important;
+      color: white !important;
+      font-weight: 600 !important;
+      padding: 16px 32px !important;
+      font-size: 1rem !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4) !important;
+      width: 100% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.75rem !important;
+      font-family: 'Inter', system-ui, sans-serif !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+    }
+    
+    .notebook-builder .nb-export-btn:hover:not(:disabled) {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6) !important;
+    }
+    
+    .notebook-builder .nb-export-btn:disabled {
+      opacity: 0.6 !important;
+      cursor: not-allowed !important;
+    }
+    
+    .notebook-builder .nb-spinner {
+      width: 20px !important;
+      height: 20px !important;
+      border: 2px solid rgba(255, 255, 255, 0.3) !important;
+      border-top-color: white !important;
+      border-radius: 50% !important;
+      animation: nb-spin 1s linear infinite !important;
+    }
+    
+    @keyframes nb-spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .notebook-builder .nb-progress-container {
+      margin-top: 1rem !important;
+      display: none !important;
+    }
+    
+    .notebook-builder .nb-progress-container.visible {
+      display: block !important;
+    }
+    
+    .notebook-builder .nb-progress-bar-bg {
+      width: 100% !important;
+      height: 12px !important;
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-radius: 9999px !important;
+      overflow: hidden !important;
+    }
+    
+    .notebook-builder .nb-progress-bar-fill {
+      height: 100% !important;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;
+      border-radius: 9999px !important;
+      transition: width 0.3s ease-out !important;
+      box-shadow: 0 0 10px rgba(102, 126, 234, 0.5) !important;
+      width: 0% !important;
+    }
+    
+    .notebook-builder .nb-progress-info {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      margin-top: 0.5rem !important;
+    }
+    
+    .notebook-builder .nb-progress-status {
+      color: rgba(255, 255, 255, 0.6) !important;
+      font-size: 0.75rem !important;
+    }
+    
+    .notebook-builder .nb-progress-percent {
+      color: rgba(255, 255, 255, 0.8) !important;
+      font-size: 0.75rem !important;
+      font-weight: 600 !important;
+    }
+    
+    .notebook-builder .nb-export-note {
+      color: rgba(255, 255, 255, 0.4) !important;
+      font-size: 0.75rem !important;
+      text-align: center !important;
+      margin-top: 0.75rem !important;
+    }
+    
+    .notebook-builder .nb-range {
+      width: 100% !important;
+      height: 8px !important;
+      border-radius: 4px !important;
+      background: rgba(255, 255, 255, 0.1) !important;
+      outline: none !important;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      cursor: pointer !important;
+      margin-top: 0.5rem !important;
+    }
+    
+    .notebook-builder .nb-range::-webkit-slider-thumb {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      width: 20px !important;
+      height: 20px !important;
+      border-radius: 50% !important;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      cursor: pointer !important;
+      border: 2px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    .notebook-builder .nb-range::-moz-range-thumb {
+      width: 20px !important;
+      height: 20px !important;
+      border-radius: 50% !important;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      cursor: pointer !important;
+      border: 2px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    .notebook-builder .nb-file-upload-wrapper {
+      position: relative !important;
+      width: 100% !important;
+    }
+    
+    .notebook-builder .nb-file-input {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    
+    .notebook-builder .nb-file-label {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      padding: 10px 14px !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px dashed rgba(255, 255, 255, 0.2) !important;
+      border-radius: 10px !important;
+      color: rgba(255, 255, 255, 0.6) !important;
+      font-size: 0.8rem !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      text-align: center !important;
+    }
+    
+    .notebook-builder .nb-file-label:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+    
+    .notebook-builder .nb-file-label.has-file {
+      border-style: solid !important;
+      border-color: rgba(102, 126, 234, 0.5) !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+    
+    /* Preview Panel */
+    .notebook-builder .nb-preview-title {
+      font-family: 'Playfair Display', serif !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+      margin-bottom: 0.25rem !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    
+    .notebook-builder .nb-preview-subtitle {
+      font-size: 0.75rem !important;
+      color: rgba(255, 255, 255, 0.6) !important;
+      margin-bottom: 0.75rem !important;
+    }
+    
+    .notebook-builder .nb-notebook-preview {
+      position: relative !important;
+      margin: 0 auto !important;
+      border-radius: 12px !important;
+      padding: 0 !important;
+      transition: all 0.4s ease !important;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4)) !important;
+      overflow: hidden !important;
+    }
+    
+    .notebook-builder .nb-notebook-preview.vertical {
+      width: 320px !important;
+      height: 440px !important;
+    }
+    
+    .notebook-builder .nb-notebook-preview.horizontal {
+      width: 420px !important;
+      height: 320px !important;
+    }
+    
+    .notebook-builder .nb-tabs-container {
+      position: absolute !important;
+      right: 8px !important;
+      top: 10px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0px !important;
+      z-index: 5 !important;
+    }
+    
+    .notebook-builder .nb-tab-item {
+      width: 55px !important;
+      border-radius: 0 8px 8px 0 !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      padding-right: 6px !important;
+      overflow: visible !important;
+      transition: all 0.2s ease !important;
+      margin-left: auto !important;
+      border: 2px solid transparent !important;
+    }
+    
+    .notebook-builder .nb-tab-item:hover {
+      filter: brightness(1.1) !important;
+      width: 60px !important;
+    }
+    
+    .notebook-builder .nb-tab-item.active {
+      width: 60px !important;
+      z-index: 6 !important;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.25), 3px 3px 15px rgba(0,0,0,0.15) !important;
+      filter: brightness(1.15) !important;
+    }
+    
+    .notebook-builder .nb-tab-item:not(.active) {
+      box-shadow: 2px 2px 4px rgba(0,0,0,0.2) !important;
+      opacity: 0.85 !important;
+    }
+    
+    .notebook-builder .nb-tab-label {
+      color: white !important;
+      font-weight: 600 !important;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+      white-space: nowrap !important;
+      writing-mode: vertical-rl !important;
+      text-orientation: mixed !important;
+      transform: rotate(0deg) !important;
+      letter-spacing: 0.3px !important;
+      background: transparent !important;
+      text-align: center !important;
+    }
+    
+    .notebook-builder .nb-page-area {
+      position: absolute !important;
+      left: -40px !important;
+      top: 10px !important;
+      right: 28px !important;
+      bottom: 10px !important;
+      border-radius: 0 12px 12px 0 !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3), 2px 0 8px rgba(0,0,0,0.2) !important;
+      overflow: hidden !important;
+      z-index: 10 !important;
+    }
+    
+    .notebook-builder .nb-page-inner {
+      position: absolute !important;
+      inset: 0 !important;
+      overflow: hidden !important;
+    }
+    
+    .notebook-builder .nb-page-pattern {
+      position: absolute !important;
+      top: 12px !important;
+      left: 50px !important;
+      right: 8px !important;
+      bottom: 12px !important;
+      width: calc(100% - 58px) !important;
+      height: calc(100% - 24px) !important;
+      opacity: 0.5 !important;
+      overflow: visible !important;
+    }
+    
+    .notebook-builder .nb-page-info {
+      display: none !important;
+    }
+    
+    .notebook-builder .nb-previews-container {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+    
+    .notebook-builder .nb-preview-label {
+      font-size: 0.75rem !important;
+      color: rgba(255,255,255,0.6) !important;
+      margin-bottom: 0.5rem !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.5px !important;
+      text-align: center !important;
+    }
+    
+    .notebook-builder .nb-cover-preview-window {
+      width: 140px !important;
+      height: 180px !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+      margin-bottom: 0.5rem !important;
+    }
+    
+    .notebook-builder .nb-cover-preview-window.horizontal {
+      width: 180px !important;
+      height: 130px !important;
+    }
+    
+    .notebook-builder .nb-cover-preview-content {
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+    }
+    
+    .notebook-builder .nb-cover-preview-content.draggable {
+      cursor: grab !important;
+    }
+    
+    .notebook-builder .nb-cover-preview-content.draggable:active {
+      cursor: grabbing !important;
+    }
+    
+    .notebook-builder .nb-preview-notes {
+      margin-top: 1.5rem !important;
+      padding: 1rem !important;
+      border-radius: 12px !important;
+      background: rgba(255,255,255,0.03) !important;
+    }
+    
+    .notebook-builder .nb-preview-notes p {
+      color: rgba(255, 255, 255, 0.6) !important;
+      font-size: 0.8125rem !important;
+      line-height: 1.6 !important;
+    }
+    
+    .notebook-builder .nb-preview-notes strong {
+      color: rgba(255,255,255,0.9) !important;
+    }
+  </style>
 
-\f0\fs24 \cf2 \cb3 \expnd0\expndtw0\kerning0
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>\
-<link rel="preconnect" href="https://fonts.googleapis.com">\
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">\
-<style>\
-    /* Reset and namespace all styles under .notebook-builder */\
-    .notebook-builder,\
-    .notebook-builder *,\
-    .notebook-builder *::before,\
-    .notebook-builder *::after \{\
-      margin: 0 !important;\
-      padding: 0 !important;\
-      box-sizing: border-box !important;\
-    \}\
-    \
-    .notebook-builder \{\
-      min-height: 100vh !important;\
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;\
-      font-family: 'Inter', system-ui, sans-serif !important;\
-      padding: 1.5rem !important;\
-      color: white !important;\
-      line-height: 1.5 !important;\
-    \}\
-    \
-    .notebook-builder .nb-container \{\
-      max-width: 1400px !important;\
-      margin: 0 auto !important;\
-    \}\
-    \
-    .notebook-builder header \{\
-      text-align: center !important;\
-      margin-bottom: 1.5rem !important;\
-      background: transparent !important;\
-      border: none !important;\
-    \}\
-    \
-    .notebook-builder header h1 \{\
-      font-family: 'Playfair Display', serif !important;\
-      font-size: 2.5rem !important;\
-      font-weight: 700 !important;\
-      color: white !important;\
-      margin-bottom: 0.5rem !important;\
-      letter-spacing: 2px !important;\
-      background: transparent !important;\
-      border: none !important;\
-      text-transform: none !important;\
-    \}\
-    \
-    .notebook-builder header p \{\
-      color: rgba(255, 255, 255, 0.5) !important;\
-      font-size: 0.85rem !important;\
-      letter-spacing: 3px !important;\
-      text-transform: uppercase !important;\
-      background: transparent !important;\
-    \}\
-    \
-    .notebook-builder .nb-main-grid \{\
-      display: grid !important;\
-      grid-template-columns: 1fr 1fr !important;\
-      gap: 1.5rem !important;\
-    \}\
-    \
-    @media (max-width: 1024px) \{\
-      .notebook-builder .nb-main-grid \{\
-        grid-template-columns: 1fr !important;\
-      \}\
-    \}\
-    \
-    @media (max-width: 768px) \{\
-      .notebook-builder \{\
-        padding: 1rem !important;\
-      \}\
-      \
-      .notebook-builder header h1 \{\
-        font-size: 1.75rem !important;\
-      \}\
-      \
-      .notebook-builder header p \{\
-        font-size: 0.7rem !important;\
-      \}\
-      \
-      .notebook-builder .nb-grid-2 \{\
-        grid-template-columns: 1fr !important;\
-        gap: 0.75rem !important;\
-      \}\
-      \
-      .notebook-builder .nb-grid-3 \{\
-        grid-template-columns: 1fr !important;\
-        gap: 0.75rem !important;\
-      \}\
-      \
-      .notebook-builder .nb-notebook-preview.vertical \{\
-        width: 280px !important;\
-        height: 380px !important;\
-      \}\
-      \
-      .notebook-builder .nb-notebook-preview.horizontal \{\
-        width: 340px !important;\
-        height: 260px !important;\
-      \}\
-      \
-      .notebook-builder .nb-cover-preview-window \{\
-        width: 120px !important;\
-        height: 160px !important;\
-      \}\
-      \
-      .notebook-builder .nb-cover-preview-window.horizontal \{\
-        width: 160px !important;\
-        height: 115px !important;\
-      \}\
-      \
-      .notebook-builder .nb-custom-colors \{\
-        flex-wrap: wrap !important;\
-        justify-content: center !important;\
-      \}\
-      \
-      .notebook-builder .nb-preset-grid \{\
-        grid-template-columns: repeat(4, 1fr) !important;\
-        gap: 0.35rem !important;\
-      \}\
-      \
-      .notebook-builder .nb-tab-labels-grid \{\
-        grid-template-columns: repeat(2, 1fr) !important;\
-      \}\
-    \}\
-    \
-    @media (max-width: 480px) \{\
-      .notebook-builder .nb-notebook-preview.vertical \{\
-        width: 240px !important;\
-        height: 330px !important;\
-      \}\
-      \
-      .notebook-builder .nb-notebook-preview.horizontal \{\
-        width: 300px !important;\
-        height: 230px !important;\
-      \}\
-      \
-      .notebook-builder .nb-preset-grid \{\
-        grid-template-columns: repeat(4, 1fr) !important;\
-      \}\
-    \}\
-    \
-    .notebook-builder .nb-glass-panel \{\
-      background: rgba(255, 255, 255, 0.03) !important;\
-      backdrop-filter: blur(20px) !important;\
-      -webkit-backdrop-filter: blur(20px) !important;\
-      border: 1px solid rgba(255, 255, 255, 0.08) !important;\
-      border-radius: 16px !important;\
-      padding: 1rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-section \{\
-      margin-bottom: 1rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-section-title \{\
-      font-family: 'Playfair Display', serif !important;\
-      font-size: 1rem !important;\
-      font-weight: 600 !important;\
-      color: rgba(255, 255, 255, 0.9) !important;\
-      margin-bottom: 0.75rem !important;\
-      letter-spacing: 0.5px !important;\
-      background: transparent !important;\
-      border: none !important;\
-      text-transform: none !important;\
-    \}\
-    \
-    .notebook-builder .nb-label \{\
-      font-size: 0.75rem !important;\
-      color: rgba(255, 255, 255, 0.6) !important;\
-      margin-bottom: 0.35rem !important;\
-      display: block !important;\
-      background: transparent !important;\
-    \}\
-    \
-    .notebook-builder .nb-input,\
-    .notebook-builder .nb-select \{\
-      background: rgba(255, 255, 255, 0.05) !important;\
-      border: 1px solid rgba(255, 255, 255, 0.1) !important;\
-      border-radius: 8px !important;\
-      color: white !important;\
-      padding: 8px 12px !important;\
-      transition: all 0.3s ease !important;\
-      width: 100% !important;\
-      font-size: 0.8rem !important;\
-      font-family: 'Inter', system-ui, sans-serif !important;\
-      height: auto !important;\
-      min-height: 36px !important;\
-    \}\
-    \
-    .notebook-builder .nb-input:focus,\
-    .notebook-builder .nb-select:focus \{\
-      outline: none !important;\
-      border-color: rgba(255, 255, 255, 0.3) !important;\
-      background: rgba(255, 255, 255, 0.08) !important;\
-    \}\
-    \
-    .notebook-builder .nb-select \{\
-      appearance: none !important;\
-      -webkit-appearance: none !important;\
-      -moz-appearance: none !important;\
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 8L1 3h10z'/%3E%3C/svg%3E") !important;\
-      background-repeat: no-repeat !important;\
-      background-position: right 12px center !important;\
-      padding-right: 36px !important;\
-      cursor: pointer !important;\
-    \}\
-    \
-    .notebook-builder .nb-select option \{\
-      background: #1a1a2e !important;\
-      color: white !important;\
-      padding: 10px !important;\
-    \}\
-    \
-    .notebook-builder .nb-grid-2 \{\
-      display: grid !important;\
-      grid-template-columns: 1fr 1fr !important;\
-      gap: 1rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-grid-3 \{\
-      display: grid !important;\
-      grid-template-columns: repeat(3, 1fr) !important;\
-      gap: 0.75rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-color-input-group \{\
-      display: flex !important;\
-      gap: 0.75rem !important;\
-      align-items: center !important;\
-    \}\
-    \
-    .notebook-builder .nb-color-swatch \{\
-      width: 36px !important;\
-      height: 36px !important;\
-      min-width: 36px !important;\
-      min-height: 36px !important;\
-      border-radius: 10px !important;\
-      cursor: pointer !important;\
-      transition: transform 0.2s ease, box-shadow 0.2s ease !important;\
-      border: 2px solid rgba(255, 255, 255, 0.2) !important;\
-      padding: 0 !important;\
-      -webkit-appearance: none !important;\
-      -moz-appearance: none !important;\
-      appearance: none !important;\
-    \}\
-    \
-    .notebook-builder .nb-color-swatch::-webkit-color-swatch-wrapper \{\
-      padding: 0 !important;\
-    \}\
-    \
-    .notebook-builder .nb-color-swatch::-webkit-color-swatch \{\
-      border: none !important;\
-      border-radius: 8px !important;\
-    \}\
-    \
-    .notebook-builder .nb-color-swatch::-moz-color-swatch \{\
-      border: none !important;\
-      border-radius: 8px !important;\
-    \}\
-    \
-    .notebook-builder .nb-color-swatch:hover \{\
-      transform: scale(1.1) !important;\
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;\
-    \}\
-    \
-    .notebook-builder .nb-preset-grid \{\
-      display: grid !important;\
-      grid-template-columns: repeat(4, 1fr) !important;\
-      gap: 0.5rem !important;\
-      margin-bottom: 1rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-preset-card \{\
-      padding: 8px !important;\
-      border-radius: 10px !important;\
-      cursor: pointer !important;\
-      transition: all 0.3s ease !important;\
-      background: rgba(255, 255, 255, 0.03) !important;\
-      border: 2px solid transparent !important;\
-    \}\
-    \
-    .notebook-builder .nb-preset-card:hover \{\
-      background: rgba(255, 255, 255, 0.06) !important;\
-    \}\
-    \
-    .notebook-builder .nb-preset-card.active \{\
-      border-color: rgba(255, 255, 255, 0.4) !important;\
-      background: rgba(255, 255, 255, 0.08) !important;\
-    \}\
-    \
-    .notebook-builder .nb-preset-colors \{\
-      display: flex !important;\
-      gap: 3px !important;\
-      justify-content: center !important;\
-    \}\
-    \
-    .notebook-builder .nb-preset-color \{\
-      width: 18px !important;\
-      height: 18px !important;\
-      border-radius: 6px !important;\
-    \}\
-    \
-    .notebook-builder .nb-custom-colors \{\
-      display: flex !important;\
-      gap: 1rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-custom-color-item \{\
-      display: flex !important;\
-      flex-direction: column !important;\
-      align-items: center !important;\
-      gap: 0.35rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-hex-input \{\
-      width: 70px !important;\
-      padding: 4px 6px !important;\
-      border: 1px solid rgba(255, 255, 255, 0.2) !important;\
-      border-radius: 6px !important;\
-      background: rgba(255, 255, 255, 0.05) !important;\
-      color: rgba(255, 255, 255, 0.9) !important;\
-      font-size: 0.7rem !important;\
-      font-family: 'Courier New', monospace !important;\
-      text-align: center !important;\
-      text-transform: uppercase !important;\
-    \}\
-    \
-    .notebook-builder .nb-hex-input:focus \{\
-      outline: none !important;\
-      border-color: rgba(102, 126, 234, 0.5) !important;\
-      background: rgba(255, 255, 255, 0.08) !important;\
-    \}\
-    \
-    .notebook-builder .nb-custom-color-label \{\
-      color: rgba(255, 255, 255, 0.5) !important;\
-      font-size: 0.6875rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-labels-grid \{\
-      display: grid !important;\
-      grid-template-columns: repeat(3, 1fr) !important;\
-      gap: 0.75rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-label-item \{\
-      display: block !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-label-item label \{\
-      font-size: 0.75rem !important;\
-      color: rgba(255, 255, 255, 0.6) !important;\
-      margin-bottom: 0.25rem !important;\
-      display: block !important;\
-      background: transparent !important;\
-    \}\
-    \
-    .notebook-builder .nb-style-toggles \{\
-      display: flex !important;\
-      gap: 0.5rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-toggle-btn \{\
-      display: inline-flex !important;\
-      cursor: pointer !important;\
-    \}\
-    \
-    .notebook-builder .nb-toggle-btn input \{\
-      display: none !important;\
-    \}\
-    \
-    .notebook-builder .nb-toggle-label \{\
-      display: inline-flex !important;\
-      align-items: center !important;\
-      justify-content: center !important;\
-      width: 36px !important;\
-      height: 36px !important;\
-      background: rgba(255, 255, 255, 0.08) !important;\
-      border: 1px solid rgba(255, 255, 255, 0.15) !important;\
-      border-radius: 8px !important;\
-      color: rgba(255, 255, 255, 0.7) !important;\
-      font-size: 1rem !important;\
-      transition: all 0.2s ease !important;\
-    \}\
-    \
-    .notebook-builder .nb-toggle-btn input:checked + .nb-toggle-label \{\
-      background: rgba(102, 126, 234, 0.5) !important;\
-      border-color: rgba(102, 126, 234, 0.8) !important;\
-      color: white !important;\
-    \}\
-    \
-    .notebook-builder .nb-toggle-label:hover \{\
-      background: rgba(255, 255, 255, 0.15) !important;\
-    \}\
-    \
-    .notebook-builder .nb-export-btn \{\
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;\
-      border: none !important;\
-      border-radius: 14px !important;\
-      color: white !important;\
-      font-weight: 600 !important;\
-      padding: 16px 32px !important;\
-      font-size: 1rem !important;\
-      cursor: pointer !important;\
-      transition: all 0.3s ease !important;\
-      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4) !important;\
-      width: 100% !important;\
-      display: flex !important;\
-      align-items: center !important;\
-      justify-content: center !important;\
-      gap: 0.75rem !important;\
-      font-family: 'Inter', system-ui, sans-serif !important;\
-      text-transform: none !important;\
-      letter-spacing: normal !important;\
-    \}\
-    \
-    .notebook-builder .nb-export-btn:hover:not(:disabled) \{\
-      transform: translateY(-2px) !important;\
-      box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6) !important;\
-    \}\
-    \
-    .notebook-builder .nb-export-btn:disabled \{\
-      opacity: 0.6 !important;\
-      cursor: not-allowed !important;\
-    \}\
-    \
-    .notebook-builder .nb-spinner \{\
-      width: 20px !important;\
-      height: 20px !important;\
-      border: 2px solid rgba(255, 255, 255, 0.3) !important;\
-      border-top-color: white !important;\
-      border-radius: 50% !important;\
-      animation: nb-spin 1s linear infinite !important;\
-    \}\
-    \
-    @keyframes nb-spin \{\
-      to \{ transform: rotate(360deg); \}\
-    \}\
-    \
-    .notebook-builder .nb-progress-container \{\
-      margin-top: 1rem !important;\
-      display: none !important;\
-    \}\
-    \
-    .notebook-builder .nb-progress-container.visible \{\
-      display: block !important;\
-    \}\
-    \
-    .notebook-builder .nb-progress-bar-bg \{\
-      width: 100% !important;\
-      height: 12px !important;\
-      background: rgba(255, 255, 255, 0.1) !important;\
-      border-radius: 9999px !important;\
-      overflow: hidden !important;\
-    \}\
-    \
-    .notebook-builder .nb-progress-bar-fill \{\
-      height: 100% !important;\
-      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;\
-      border-radius: 9999px !important;\
-      transition: width 0.3s ease-out !important;\
-      box-shadow: 0 0 10px rgba(102, 126, 234, 0.5) !important;\
-      width: 0% !important;\
-    \}\
-    \
-    .notebook-builder .nb-progress-info \{\
-      display: flex !important;\
-      justify-content: space-between !important;\
-      align-items: center !important;\
-      margin-top: 0.5rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-progress-status \{\
-      color: rgba(255, 255, 255, 0.6) !important;\
-      font-size: 0.75rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-progress-percent \{\
-      color: rgba(255, 255, 255, 0.8) !important;\
-      font-size: 0.75rem !important;\
-      font-weight: 600 !important;\
-    \}\
-    \
-    .notebook-builder .nb-export-note \{\
-      color: rgba(255, 255, 255, 0.4) !important;\
-      font-size: 0.75rem !important;\
-      text-align: center !important;\
-      margin-top: 0.75rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-range \{\
-      width: 100% !important;\
-      height: 8px !important;\
-      border-radius: 4px !important;\
-      background: rgba(255, 255, 255, 0.1) !important;\
-      outline: none !important;\
-      -webkit-appearance: none !important;\
-      appearance: none !important;\
-      cursor: pointer !important;\
-      margin-top: 0.5rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-range::-webkit-slider-thumb \{\
-      -webkit-appearance: none !important;\
-      appearance: none !important;\
-      width: 20px !important;\
-      height: 20px !important;\
-      border-radius: 50% !important;\
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;\
-      cursor: pointer !important;\
-      border: 2px solid rgba(255, 255, 255, 0.3) !important;\
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;\
-    \}\
-    \
-    .notebook-builder .nb-range::-moz-range-thumb \{\
-      width: 20px !important;\
-      height: 20px !important;\
-      border-radius: 50% !important;\
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;\
-      cursor: pointer !important;\
-      border: 2px solid rgba(255, 255, 255, 0.3) !important;\
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;\
-    \}\
-    \
-    .notebook-builder .nb-file-upload-wrapper \{\
-      position: relative !important;\
-      width: 100% !important;\
-    \}\
-    \
-    .notebook-builder .nb-file-input \{\
-      position: absolute !important;\
-      width: 1px !important;\
-      height: 1px !important;\
-      padding: 0 !important;\
-      margin: -1px !important;\
-      overflow: hidden !important;\
-      clip: rect(0, 0, 0, 0) !important;\
-      white-space: nowrap !important;\
-      border: 0 !important;\
-    \}\
-    \
-    .notebook-builder .nb-file-label \{\
-      display: flex !important;\
-      align-items: center !important;\
-      justify-content: center !important;\
-      width: 100% !important;\
-      padding: 10px 14px !important;\
-      background: rgba(255, 255, 255, 0.05) !important;\
-      border: 1px dashed rgba(255, 255, 255, 0.2) !important;\
-      border-radius: 10px !important;\
-      color: rgba(255, 255, 255, 0.6) !important;\
-      font-size: 0.8rem !important;\
-      cursor: pointer !important;\
-      transition: all 0.3s ease !important;\
-      text-align: center !important;\
-    \}\
-    \
-    .notebook-builder .nb-file-label:hover \{\
-      background: rgba(255, 255, 255, 0.08) !important;\
-      border-color: rgba(255, 255, 255, 0.4) !important;\
-      color: rgba(255, 255, 255, 0.9) !important;\
-    \}\
-    \
-    .notebook-builder .nb-file-label.has-file \{\
-      border-style: solid !important;\
-      border-color: rgba(102, 126, 234, 0.5) !important;\
-      color: rgba(255, 255, 255, 0.9) !important;\
-    \}\
-    \
-    /* Preview Panel */\
-    .notebook-builder .nb-preview-title \{\
-      font-family: 'Playfair Display', serif !important;\
-      font-size: 1rem !important;\
-      font-weight: 600 !important;\
-      color: rgba(255, 255, 255, 0.9) !important;\
-      margin-bottom: 0.25rem !important;\
-      background: transparent !important;\
-      border: none !important;\
-    \}\
-    \
-    .notebook-builder .nb-preview-subtitle \{\
-      font-size: 0.75rem !important;\
-      color: rgba(255, 255, 255, 0.6) !important;\
-      margin-bottom: 0.75rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-notebook-preview \{\
-      position: relative !important;\
-      margin: 0 auto !important;\
-      border-radius: 12px !important;\
-      padding: 0 !important;\
-      transition: all 0.4s ease !important;\
-      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4)) !important;\
-      overflow: hidden !important;\
-    \}\
-    \
-    .notebook-builder .nb-notebook-preview.vertical \{\
-      width: 320px !important;\
-      height: 440px !important;\
-    \}\
-    \
-    .notebook-builder .nb-notebook-preview.horizontal \{\
-      width: 420px !important;\
-      height: 320px !important;\
-    \}\
-    \
-    .notebook-builder .nb-tabs-container \{\
-      position: absolute !important;\
-      right: 8px !important;\
-      top: 10px !important;\
-      display: flex !important;\
-      flex-direction: column !important;\
-      gap: 0px !important;\
-      z-index: 5 !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-item \{\
-      width: 55px !important;\
-      border-radius: 0 8px 8px 0 !important;\
-      cursor: pointer !important;\
-      display: flex !important;\
-      align-items: center !important;\
-      justify-content: flex-end !important;\
-      padding-right: 6px !important;\
-      overflow: visible !important;\
-      transition: all 0.2s ease !important;\
-      margin-left: auto !important;\
-      border: 2px solid transparent !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-item:hover \{\
-      filter: brightness(1.1) !important;\
-      width: 60px !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-item.active \{\
-      width: 60px !important;\
-      z-index: 6 !important;\
-      box-shadow: 2px 2px 8px rgba(0,0,0,0.25), 3px 3px 15px rgba(0,0,0,0.15) !important;\
-      filter: brightness(1.15) !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-item:not(.active) \{\
-      box-shadow: 2px 2px 4px rgba(0,0,0,0.2) !important;\
-      opacity: 0.85 !important;\
-    \}\
-    \
-    .notebook-builder .nb-tab-label \{\
-      color: white !important;\
-      font-weight: 600 !important;\
-      text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;\
-      white-space: nowrap !important;\
-      writing-mode: vertical-rl !important;\
-      text-orientation: mixed !important;\
-      transform: rotate(0deg) !important;\
-      letter-spacing: 0.3px !important;\
-      background: transparent !important;\
-      text-align: center !important;\
-    \}\
-    \
-    .notebook-builder .nb-page-area \{\
-      position: absolute !important;\
-      left: -40px !important;\
-      top: 10px !important;\
-      right: 28px !important;\
-      bottom: 10px !important;\
-      border-radius: 0 12px 12px 0 !important;\
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3), 2px 0 8px rgba(0,0,0,0.2) !important;\
-      overflow: hidden !important;\
-      z-index: 10 !important;\
-    \}\
-    \
-    .notebook-builder .nb-page-inner \{\
-      position: absolute !important;\
-      inset: 0 !important;\
-      overflow: hidden !important;\
-    \}\
-    \
-    .notebook-builder .nb-page-pattern \{\
-      position: absolute !important;\
-      top: 12px !important;\
-      left: 50px !important;\
-      right: 8px !important;\
-      bottom: 12px !important;\
-      width: calc(100% - 58px) !important;\
-      height: calc(100% - 24px) !important;\
-      opacity: 0.5 !important;\
-      overflow: visible !important;\
-    \}\
-    \
-    .notebook-builder .nb-page-info \{\
-      display: none !important;\
-    \}\
-    \
-    .notebook-builder .nb-previews-container \{\
-      display: flex !important;\
-      flex-direction: column !important;\
-      align-items: center !important;\
-    \}\
-    \
-    .notebook-builder .nb-preview-label \{\
-      font-size: 0.75rem !important;\
-      color: rgba(255,255,255,0.6) !important;\
-      margin-bottom: 0.5rem !important;\
-      text-transform: uppercase !important;\
-      letter-spacing: 0.5px !important;\
-      text-align: center !important;\
-    \}\
-    \
-    .notebook-builder .nb-cover-preview-window \{\
-      width: 140px !important;\
-      height: 180px !important;\
-      border-radius: 12px !important;\
-      overflow: hidden !important;\
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;\
-      margin-bottom: 0.5rem !important;\
-    \}\
-    \
-    .notebook-builder .nb-cover-preview-window.horizontal \{\
-      width: 180px !important;\
-      height: 130px !important;\
-    \}\
-    \
-    .notebook-builder .nb-cover-preview-content \{\
-      width: 100% !important;\
-      height: 100% !important;\
-      border-radius: 12px !important;\
-      overflow: hidden !important;\
-      background-size: cover !important;\
-      background-position: center !important;\
-      background-repeat: no-repeat !important;\
-    \}\
-    \
-    .notebook-builder .nb-cover-preview-content.draggable \{\
-      cursor: grab !important;\
-    \}\
-    \
-    .notebook-builder .nb-cover-preview-content.draggable:active \{\
-      cursor: grabbing !important;\
-    \}\
-    \
-    .notebook-builder .nb-preview-notes \{\
-      margin-top: 1.5rem !important;\
-      padding: 1rem !important;\
-      border-radius: 12px !important;\
-      background: rgba(255,255,255,0.03) !important;\
-    \}\
-    \
-    .notebook-builder .nb-preview-notes p \{\
-      color: rgba(255, 255, 255, 0.6) !important;\
-      font-size: 0.8125rem !important;\
-      line-height: 1.6 !important;\
-    \}\
-    \
-    .notebook-builder .nb-preview-notes strong \{\
-      color: rgba(255,255,255,0.9) !important;\
-    \}\
-  </style>\
-\
-  <div id="nb-app-container" class="notebook-builder">\
-    <div class="nb-container">\
-    <header>\
-      <h1>Notebook Builder</h1>\
-      <p>DESIGN THE PERFECT PDF</p>\
-    </header>\
-    \
-    <div class="nb-main-grid">\
-      <!-- Controls Panel -->\
-      <div class="nb-glass-panel">\
-        <!-- Layout Section -->\
-        <div class="nb-section">\
-          <h3 class="nb-section-title">\uc0\u55357 \u56528  Layout</h3>\
-          <div class="nb-grid-2">\
-            <div>\
-              <label class="nb-label">Orientation</label>\
-              <select id="orientation" class="nb-select">\
-                <option value="vertical">Vertical (Portrait)</option>\
-                <option value="horizontal">Horizontal (Landscape)</option>\
-              </select>\
-            </div>\
-            <div>\
-              <label class="nb-label">Number of Tabs</label>\
-              <select id="tabCount" class="nb-select">\
-                <option value="1">1 Tab</option>\
-                <option value="2">2 Tabs</option>\
-                <option value="3">3 Tabs</option>\
-                <option value="4">4 Tabs</option>\
-                <option value="5">5 Tabs</option>\
-                <option value="6" selected>6 Tabs</option>\
-                <option value="7">7 Tabs</option>\
-                <option value="8">8 Tabs</option>\
-                <option value="9">9 Tabs</option>\
-                <option value="10">10 Tabs</option>\
-                <option value="11">11 Tabs</option>\
-                <option value="12">12 Tabs</option>\
-              </select>\
-            </div>\
-          </div>\
-        </div>\
-        \
-        <!-- Cover Page Section -->\
-        <div class="nb-section">\
-          <h3 class="nb-section-title">\uc0\u55357 \u56532  Cover Page</h3>\
-          <div style="margin-bottom: 0.75rem !important;">\
-            <label class="nb-label">Cover Type</label>\
-            <select id="coverDesign" class="nb-select">\
-              <option value="basic" selected>Basic</option>\
-              <option value="bgcolor">Background Color Only</option>\
-              <option value="custom">Upload Image</option>\
-              <option value="none">None</option>\
-            </select>\
-          </div>\
-          <div id="coverBasicContainer">\
-            <label class="nb-label">Cover Color</label>\
-            <div style="display: flex !important; gap: 0.5rem !important; align-items: center !important;">\
-              <input type="color" id="basicCoverColor" class="nb-color-swatch" value="#E8C4C4">\
-              <input type="text" id="basicCoverColorText" class="nb-hex-input" value="#E8C4C4" maxlength="7" placeholder="#HEX">\
-            </div>\
-          </div>\
-          <div id="coverUploadContainer" style="display: none !important;">\
-            <label class="nb-label">Upload Cover Image</label>\
-            <div class="nb-file-upload-wrapper">\
-              <input type="file" id="coverImageUpload" class="nb-file-input" accept="image/*,.pdf">\
-              <label for="coverImageUpload" class="nb-file-label">\
-                <span id="coverFileName">Choose image or PDF...</span>\
-              </label>\
-            </div>\
-            <p style="color: rgba(255,255,255,0.5) !important; font-size: 0.7rem !important; margin-top: 0.25rem !important;">Accepts images or single-page PDFs</p>\
-          </div>\
-        </div>\
-        \
-        <!-- Tab Labels Section -->\
-        <div class="nb-section">\
-          <h3 class="nb-section-title">\uc0\u55356 \u57335 \u65039  Tab Labels</h3>\
-          <div class="nb-grid-3" style="margin-bottom: 0.75rem !important;">\
-            <div>\
-              <label class="nb-label">Font</label>\
-              <select id="tabFont" class="nb-select">\
-                <option value="Arial" selected>Arial</option>\
-                <option value="Arial Black">Arial Black</option>\
-                <option value="Bookman">Bookman</option>\
-                <option value="Comic Sans MS">Comic Sans MS</option>\
-                <option value="Courier New">Courier New</option>\
-                <option value="Garamond">Garamond</option>\
-                <option value="Georgia">Georgia</option>\
-                <option value="Impact">Impact</option>\
-                <option value="Palatino">Palatino</option>\
-                <option value="Times New Roman">Times New Roman</option>\
-                <option value="Trebuchet MS">Trebuchet MS</option>\
-                <option value="Verdana">Verdana</option>\
-                <option value="CustomFont">\'97 Upload Font \'97</option>\
-              </select>\
-            </div>\
-            <div>\
-              <label class="nb-label">Style</label>\
-              <div class="nb-style-toggles">\
-                <label class="nb-toggle-btn">\
-                  <input type="checkbox" id="fontBold">\
-                  <span class="nb-toggle-label"><strong>B</strong></span>\
-                </label>\
-                <label class="nb-toggle-btn">\
-                  <input type="checkbox" id="fontItalic">\
-                  <span class="nb-toggle-label"><em>I</em></span>\
-                </label>\
-              </div>\
-            </div>\
-            <div>\
-              <label class="nb-label">Custom Font</label>\
-              <div class="nb-file-upload-wrapper">\
-                <input type="file" id="customFontUpload" class="nb-file-input" accept=".ttf,.otf,.woff,.woff2">\
-                <label for="customFontUpload" class="nb-file-label">\
-                  <span id="fontFileName">Choose file...</span>\
-                </label>\
-              </div>\
-            </div>\
-          </div>\
-          <div id="tabLabelsContainer" class="nb-tab-labels-grid"></div>\
-        </div>\
-        \
-        <!-- Color Presets Section -->\
-        <div class="nb-section">\
-          <h3 class="nb-section-title">\uc0\u55356 \u57256  Tab Colors</h3>\
-          <div id="presetGrid" class="nb-preset-grid"></div>\
-          <label class="nb-label">Customize Colors</label>\
-          <div class="nb-custom-colors">\
-            <div class="nb-custom-color-item">\
-              <input type="color" id="color1" class="nb-color-swatch" value="#E74C3C">\
-              <input type="text" id="color1Hex" class="nb-hex-input" value="#E74C3C" maxlength="7" placeholder="#HEX">\
-              <span class="nb-custom-color-label">1,5,9</span>\
-            </div>\
-            <div class="nb-custom-color-item">\
-              <input type="color" id="color2" class="nb-color-swatch" value="#E67E22">\
-              <input type="text" id="color2Hex" class="nb-hex-input" value="#E67E22" maxlength="7" placeholder="#HEX">\
-              <span class="nb-custom-color-label">2,6,10</span>\
-            </div>\
-            <div class="nb-custom-color-item">\
-              <input type="color" id="color3" class="nb-color-swatch" value="#F1C40F">\
-              <input type="text" id="color3Hex" class="nb-hex-input" value="#F1C40F" maxlength="7" placeholder="#HEX">\
-              <span class="nb-custom-color-label">3,7,11</span>\
-            </div>\
-            <div class="nb-custom-color-item">\
-              <input type="color" id="color4" class="nb-color-swatch" value="#9B59B6">\
-              <input type="text" id="color4Hex" class="nb-hex-input" value="#9B59B6" maxlength="7" placeholder="#HEX">\
-              <span class="nb-custom-color-label">4,8,12</span>\
-            </div>\
-          </div>\
-        </div>\
-        \
-        <!-- Page Style Section -->\
-        <div class="nb-section">\
-          <h3 class="nb-section-title">\uc0\u55357 \u56516  Page Style</h3>\
-          <div class="nb-grid-2" style="margin-bottom: 1rem !important;">\
-            <div>\
-              <label class="nb-label">Background Color</label>\
-              <div class="nb-color-input-group">\
-                <input type="color" id="backgroundColor" class="nb-color-swatch" value="#2C3E50">\
-                <input type="text" id="backgroundColorText" class="nb-input" value="#2C3E50" style="flex: 1 !important;">\
-              </div>\
-            </div>\
-            <div>\
-              <label class="nb-label">Page Color</label>\
-              <div class="nb-color-input-group">\
-                <input type="color" id="pageColor" class="nb-color-swatch" value="#FFFEF5">\
-                <input type="text" id="pageColorText" class="nb-input" value="#FFFEF5" style="flex: 1 !important;">\
-              </div>\
-            </div>\
-          </div>\
-          <div class="nb-grid-2">\
-            <div>\
-              <label class="nb-label">Pattern Type</label>\
-              <select id="patternType" class="nb-select">\
-                <option value="none">None</option>\
-                <option value="square">Square Grid</option>\
-                <option value="dot" selected>Dot Grid</option>\
-                <option value="ruled">Ruled</option>\
-                <option value="margin">Margin Ruled</option>\
-                <option value="cornell">Cornell</option>\
-              </select>\
-            </div>\
-            <div>\
-              <label class="nb-label">Pattern Color</label>\
-              <div class="nb-color-input-group">\
-                <input type="color" id="patternColor" class="nb-color-swatch" value="#D4D4D4">\
-                <input type="text" id="patternColorText" class="nb-input" value="#D4D4D4" style="flex: 1 !important;">\
-              </div>\
-            </div>\
-          </div>\
-          <div class="nb-grid-2" style="margin-top: 1rem !important;">\
-            <div>\
-              <label class="nb-label">Pattern Opacity: <span id="opacityValue">50%</span></label>\
-              <input type="range" id="patternOpacity" class="nb-range" min="0" max="100" value="50">\
-            </div>\
-            <div id="marginColorContainer" style="display: none !important;">\
-              <label class="nb-label">Margin Line Color</label>\
-              <div class="nb-color-input-group">\
-                <input type="color" id="marginColor" class="nb-color-swatch" value="#E57373">\
-                <input type="text" id="marginColorText" class="nb-input" value="#E57373" style="flex: 1 !important;">\
-              </div>\
-            </div>\
-          </div>\
-        </div>\
-        \
-        <!-- Export Button -->\
-        <div style="padding-top: 1rem !important;">\
-          <button id="exportBtn" class="nb-export-btn">\
-            <span id="exportBtnText">\uc0\u55357 \u56549  Export Interactive PDF</span>\
-            <div id="exportSpinner" class="nb-spinner" style="display: none !important;"></div>\
-          </button>\
-          <div id="progressContainer" class="nb-progress-container">\
-            <div class="nb-progress-bar-bg">\
-              <div id="progressBar" class="nb-progress-bar-fill"></div>\
-            </div>\
-            <div class="nb-progress-info">\
-              <span id="progressStatus" class="nb-progress-status">Starting...</span>\
-              <span id="progressPercent" class="nb-progress-percent">0%</span>\
-            </div>\
-          </div>\
-          <p class="nb-export-note">Optimized for iPad</p>\
-        </div>\
-      </div>\
-      \
-      <!-- Preview Panel -->\
-      <div class="nb-glass-panel">\
-        <h3 class="nb-preview-title">\uc0\u55357 \u56385 \u65039  Live Preview</h3>\
-        <p class="nb-preview-subtitle">Click tabs to preview different pages</p>\
-        \
-        <div class="nb-previews-container">\
-          <!-- Cover Preview Window -->\
-          <div class="nb-preview-label">Cover Page</div>\
-          <div id="coverPreviewWindow" class="nb-cover-preview-window">\
-            <div id="coverPreviewContent" class="nb-cover-preview-content"></div>\
-          </div>\
-          \
-          <!-- Notebook Preview Window -->\
-          <div class="nb-preview-label" style="margin-top: 1rem !important;">Notebook Pages</div>\
-          <div id="notebookPreview" class="nb-notebook-preview vertical">\
-            <div id="tabsContainer" class="nb-tabs-container"></div>\
-            <div id="pageArea" class="nb-page-area">\
-              <div class="nb-page-inner">\
-                <svg id="patternSvg" class="nb-page-pattern"></svg>\
-                <p id="pageInfo" class="nb-page-info">Page 1 of 6</p>\
-              </div>\
-            </div>\
-          </div>\
-        </div>\
-      </div>\
-    </div>\
-    </div>\
-  </div>\
-  \
-  <script>\
-  (function() \{\
-    'use strict';\
-    \
-    // State\
-    var state = \{\
-      orientation: 'vertical',\
-      tabCount: 6,\
-      tabLabels: Array(12).fill(''),\
-      tabFont: 'Arial',\
-      fontBold: false,\
-      fontItalic: false,\
-      customFontName: null,\
-      customFontLoaded: false,\
-      colorPreset: 0,\
-      customColors: ['#E74C3C', '#E67E22', '#F1C40F', '#9B59B6'],\
-      backgroundColor: '#2C3E50',\
-      pageColor: '#FFFEF5',\
-      patternType: 'dot',\
-      patternColor: '#D4D4D4',\
-      marginColor: '#E57373',\
-      patternOpacity: 0.5,\
-      activePreviewTab: 0,\
-      // Cover page settings\
-      coverDesign: 'basic',\
-      basicCoverColor: '#E8C4C4',  // Pink color for basic cover\
-      coverImageData: null,  // Base64 image data\
-      coverImageType: null,  // 'image' or 'pdf'\
-      coverImageOrientation: null,  // 'vertical' or 'horizontal'\
-      coverImagePositionX: 50,  // Percentage (0-100), 50 = centered\
-      coverImagePositionY: 50   // Percentage (0-100), 50 = centered\
-    \};\
-    \
-    var colorPresets = [\
-      \{ name: 'Classic Warm', colors: ['#E74C3C', '#E67E22', '#F1C40F', '#9B59B6'] \},\
-      \{ name: 'Ocean Breeze', colors: ['#3498DB', '#1ABC9C', '#9B59B6', '#E74C3C'] \},\
-      \{ name: 'Forest', colors: ['#27AE60', '#16A085', '#2C3E50', '#8E44AD'] \},\
-      \{ name: 'Sunset', colors: ['#FF6B6B', '#FFE66D', '#4ECDC4', '#A855F7'] \},\
-      \{ name: 'Pastel Dream', colors: ['#FFB3BA', '#BAFFC9', '#BAE1FF', '#E9D5FF'] \},\
-      \{ name: 'Midnight', colors: ['#2C3E50', '#34495E', '#7F8C8D', '#1ABC9C'] \},\
-      \{ name: 'Berry', colors: ['#8E44AD', '#E91E63', '#FF5722', '#3498DB'] \},\
-      \{ name: 'Earth Tones', colors: ['#A0522D', '#D2691E', '#DEB887', '#8B4513'] \},\
-    ];\
-    \
-    // Get container\
-    var container = document.getElementById('nb-app-container');\
-    if (!container) \{\
-      console.error('Notebook Builder: Container not found');\
-      return;\
-    \}\
-    \
-    // Helper to get element within container\
-    function getEl(id) \{\
-      return container.querySelector('#' + id);\
-    \}\
-    \
-    // DOM Elements\
-    var elements = \{\
-      orientation: getEl('orientation'),\
-      tabCount: getEl('tabCount'),\
-      tabFont: getEl('tabFont'),\
-      fontBold: getEl('fontBold'),\
-      fontItalic: getEl('fontItalic'),\
-      customFontUpload: getEl('customFontUpload'),\
-      fontFileName: getEl('fontFileName'),\
-      tabLabelsContainer: getEl('tabLabelsContainer'),\
-      presetGrid: getEl('presetGrid'),\
-      color1: getEl('color1'),\
-      color2: getEl('color2'),\
-      color3: getEl('color3'),\
-      color4: getEl('color4'),\
-      color1Hex: getEl('color1Hex'),\
-      color2Hex: getEl('color2Hex'),\
-      color3Hex: getEl('color3Hex'),\
-      color4Hex: getEl('color4Hex'),\
-      backgroundColor: getEl('backgroundColor'),\
-      backgroundColorText: getEl('backgroundColorText'),\
-      pageColor: getEl('pageColor'),\
-      pageColorText: getEl('pageColorText'),\
-      patternType: getEl('patternType'),\
-      patternColor: getEl('patternColor'),\
-      patternColorText: getEl('patternColorText'),\
-      marginColor: getEl('marginColor'),\
-      marginColorText: getEl('marginColorText'),\
-      marginColorContainer: getEl('marginColorContainer'),\
-      patternOpacity: getEl('patternOpacity'),\
-      opacityValue: getEl('opacityValue'),\
-      coverDesign: getEl('coverDesign'),\
-      coverBasicContainer: getEl('coverBasicContainer'),\
-      basicCoverColor: getEl('basicCoverColor'),\
-      basicCoverColorText: getEl('basicCoverColorText'),\
-      coverUploadContainer: getEl('coverUploadContainer'),\
-      coverImageUpload: getEl('coverImageUpload'),\
-      coverFileName: getEl('coverFileName'),\
-      coverPreviewWindow: getEl('coverPreviewWindow'),\
-      coverPreviewContent: getEl('coverPreviewContent'),\
-      exportBtn: getEl('exportBtn'),\
-      exportBtnText: getEl('exportBtnText'),\
-      exportSpinner: getEl('exportSpinner'),\
-      progressContainer: getEl('progressContainer'),\
-      progressBar: getEl('progressBar'),\
-      progressStatus: getEl('progressStatus'),\
-      progressPercent: getEl('progressPercent'),\
-      notebookPreview: getEl('notebookPreview'),\
-      tabsContainer: getEl('tabsContainer'),\
-      pageArea: getEl('pageArea'),\
-      patternSvg: getEl('patternSvg'),\
-      pageInfo: getEl('pageInfo')\
-    \};\
-    \
-    // Helper functions\
-    function getTabColor(index) \{\
-      return state.customColors[index % 4];\
-    \}\
-    \
-    function hexToRgb(hex) \{\
-      const result = /^#?([a-f\\d]\{2\})([a-f\\d]\{2\})([a-f\\d]\{2\})$/i.exec(hex);\
-      return result ? \{\
-        r: parseInt(result[1], 16),\
-        g: parseInt(result[2], 16),\
-        b: parseInt(result[3], 16)\
-      \} : \{ r: 0, g: 0, b: 0 \};\
-    \}\
-    \
-    // Check if font is a built-in jsPDF font (none of the new fonts are built-in)\
-    function isBuiltInFont(font) \{\
-      // jsPDF only has helvetica, times, courier built-in\
-      // All our new web-safe fonts will use canvas rendering for PDF\
-      return false;\
-    \}\
-    \
-    // Get CSS font family for display\
-    function getFontFamily(font) \{\
-      // Handle custom uploaded font\
-      if (font === 'CustomFont' && state.customFontName) \{\
-        return `'$\{state.customFontName\}', sans-serif`;\
-      \}\
-      \
-      const fontMap = \{\
-        'Arial': 'Arial, sans-serif',\
-        'Arial Black': "'Arial Black', sans-serif",\
-        'Bookman': "'Bookman Old Style', Bookman, serif",\
-        'Comic Sans MS': "'Comic Sans MS', cursive",\
-        'Courier New': "'Courier New', Courier, monospace",\
-        'Garamond': 'Garamond, serif',\
-        'Georgia': 'Georgia, serif',\
-        'Impact': 'Impact, sans-serif',\
-        'Palatino': "'Palatino Linotype', Palatino, serif",\
-        'Times New Roman': "'Times New Roman', Times, serif",\
-        'Trebuchet MS': "'Trebuchet MS', sans-serif",\
-        'Verdana': 'Verdana, sans-serif'\
-      \};\
-      return fontMap[font] || 'Arial, sans-serif';\
-    \}\
-    \
-    // Initialize presets\
-    function initPresets() \{\
-      elements.presetGrid.innerHTML = colorPresets.map((preset, index) => `\
-        <div class="nb-preset-card $\{state.colorPreset === index ? 'active' : ''\}" data-index="$\{index\}">\
-          <div class="nb-preset-colors">\
-            $\{preset.colors.map(color => `<div class="nb-preset-color" style="background-color: $\{color\} !important;"></div>`).join('')\}\
-          </div>\
-        </div>\
-      `).join('');\
-      \
-      container.querySelectorAll('.nb-preset-card').forEach(card => \{\
-        card.addEventListener('click', () => \{\
-          const index = parseInt(card.dataset.index);\
-          state.colorPreset = index;\
-          state.customColors = [...colorPresets[index].colors];\
-          elements.color1.value = state.customColors[0];\
-          elements.color2.value = state.customColors[1];\
-          elements.color3.value = state.customColors[2];\
-          elements.color4.value = state.customColors[3];\
-          elements.color1Hex.value = state.customColors[0].toUpperCase();\
-          elements.color2Hex.value = state.customColors[1].toUpperCase();\
-          elements.color3Hex.value = state.customColors[2].toUpperCase();\
-          elements.color4Hex.value = state.customColors[3].toUpperCase();\
-          initPresets();\
-          updatePreview();\
-        \});\
-      \});\
-    \}\
-    \
-    // Initialize tab labels\
-    function initTabLabels() \{\
-      // Get CSS font family for the selected font\
-      const fontFamily = getFontFamily(state.tabFont);\
-      \
-      elements.tabLabelsContainer.innerHTML = Array(state.tabCount).fill(0).map((_, i) => `\
-        <div class="nb-tab-label-item">\
-          <label>Tab $\{i + 1\}</label>\
-          <input type="text" class="nb-input nb-tab-label-input" data-index="$\{i\}" \
-                 value="$\{state.tabLabels[i]\}" maxlength="12" placeholder="Tab $\{i + 1\}"\
-                 style="font-family: $\{fontFamily\} !important;">\
-        </div>\
-      `).join('');\
-      \
-      container.querySelectorAll('.nb-tab-label-input').forEach(input => \{\
-        input.addEventListener('input', (e) => \{\
-          const index = parseInt(e.target.dataset.index);\
-          state.tabLabels[index] = e.target.value.substring(0, 12);\
-          updatePreview();\
-        \});\
-      \});\
-    \}\
-    \
-    // Update preview\
-    function updatePreview() \{\
-      // Update orientation\
-      elements.notebookPreview.className = `nb-notebook-preview $\{state.orientation\}`;\
-      elements.notebookPreview.style.setProperty('background-color', state.backgroundColor, 'important');\
-      \
-      // Update tabs - calculate uniform font size based on longest label\
-      const availableHeight = state.orientation === 'vertical' ? 420 : 300;\
-      const tabHeight = Math.floor(availableHeight / state.tabCount);\
-      \
-      // Find the longest label among all tabs\
-      let longestLabelLength = 1;\
-      for (let i = 0; i < state.tabCount; i++) \{\
-        const label = state.tabLabels[i] || '';\
-        if (label.length > longestLabelLength) \{\
-          longestLabelLength = label.length;\
-        \}\
-      \}\
-      \
-      // Calculate font size based on longest label - all tabs use this same size\
-      // Ensure text fits within the tab height\
-      const maxFontSize = Math.min(13, tabHeight * 0.35);\
-      const uniformFontSize = Math.max(5, Math.min(maxFontSize, (tabHeight - 6) / longestLabelLength * 1.2));\
-      \
-      // Get CSS font family and styles\
-      const fontFamily = getFontFamily(state.tabFont);\
-      const fontWeight = state.fontBold ? 'bold' : 'normal';\
-      const fontStyle = state.fontItalic ? 'italic' : 'normal';\
-      \
-      elements.tabsContainer.innerHTML = Array(state.tabCount).fill(0).map((_, i) => \{\
-        const label = state.tabLabels[i] || '';\
-        \
-        return `\
-          <div class="nb-tab-item $\{state.activePreviewTab === i ? 'active' : ''\}" \
-               data-index="$\{i\}"\
-               style="height: $\{tabHeight\}px !important; background-color: $\{getTabColor(i)\} !important;">\
-            $\{label ? `<span class="nb-tab-label" style="font-family: $\{fontFamily\} !important; font-size: $\{uniformFontSize\}px !important; font-weight: $\{fontWeight\} !important; font-style: $\{fontStyle\} !important; max-height: $\{tabHeight - 6\}px !important; line-height: 1 !important;">$\{label\}</span>` : ''\}\
-          </div>\
-        `;\
-      \}).join('');\
-      \
-      container.querySelectorAll('.nb-tab-item').forEach(tab => \{\
-        tab.addEventListener('click', () => \{\
-          state.activePreviewTab = parseInt(tab.dataset.index);\
-          updatePreview();\
-        \});\
-      \});\
-      \
-      // Update page\
-      elements.pageArea.style.setProperty('background-color', state.pageColor, 'important');\
-      elements.pageInfo.textContent = `Page $\{state.activePreviewTab + 1\} of $\{state.tabCount\}`;\
-      elements.pageInfo.style.setProperty('font-family', fontFamily, 'important');\
-      \
-      // Update pattern\
-      updatePattern();\
-      \
-      // Update cover preview\
-      updateCoverPreview();\
-    \}\
-    \
-    function updatePattern() \{\
-      let patternHtml = '';\
-      const color = state.patternColor;\
-      const marginColor = state.marginColor;\
-      \
-      // Show/hide margin color option\
-      if (elements.marginColorContainer) \{\
-        elements.marginColorContainer.style.display = state.patternType === 'margin' ? 'block' : 'none';\
-      \}\
-      \
-      switch (state.patternType) \{\
-        case 'square':\
-          // Smaller grid (18px), centered\
-          patternHtml = `\
-            <defs>\
-              <pattern id="squareGrid" width="18" height="18" patternUnits="userSpaceOnUse" x="9" y="9">\
-                <rect width="18" height="18" fill="none" stroke="$\{color\}" stroke-width="0.5"/>\
-              </pattern>\
-            </defs>\
-            <rect x="0" y="0" width="100%" height="100%" fill="url(#squareGrid)"/>\
-          `;\
-          break;\
-        case 'dot':\
-          // Smaller dots (r=1.23, 18% smaller), centered grid\
-          patternHtml = `\
-            <defs>\
-              <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10">\
-                <circle cx="10" cy="10" r="1.23" fill="$\{color\}"/>\
-              </pattern>\
-            </defs>\
-            <rect x="0" y="0" width="100%" height="100%" fill="url(#dotGrid)"/>\
-          `;\
-          break;\
-        case 'ruled':\
-          patternHtml = `\
-            <defs>\
-              <pattern id="ruled" width="100" height="24" patternUnits="userSpaceOnUse" y="12">\
-                <line x1="0" y1="24" x2="100" y2="24" stroke="$\{color\}" stroke-width="1"/>\
-              </pattern>\
-            </defs>\
-            <rect x="0" y="0" width="100%" height="100%" fill="url(#ruled)"/>\
-          `;\
-          break;\
-        case 'margin':\
-          // Margin ruled: horizontal lines with vertical margin line on left\
-          patternHtml = `\
-            <defs>\
-              <pattern id="marginRuled" width="100" height="24" patternUnits="userSpaceOnUse" y="12">\
-                <line x1="0" y1="24" x2="100" y2="24" stroke="$\{color\}" stroke-width="1"/>\
-              </pattern>\
-            </defs>\
-            <rect x="0" y="0" width="100%" height="100%" fill="url(#marginRuled)"/>\
-            <line x1="12%" y1="0" x2="12%" y2="100%" stroke="$\{marginColor\}" stroke-width="1.5"/>\
-          `;\
-          break;\
-        case 'cornell':\
-          patternHtml = `\
-            <line x1="30%" y1="0" x2="30%" y2="75%" stroke="$\{color\}" stroke-width="2"/>\
-            <line x1="0" y1="75%" x2="100%" y2="75%" stroke="$\{color\}" stroke-width="2"/>\
-          `;\
-          break;\
-      \}\
-      \
-      elements.patternSvg.innerHTML = patternHtml;\
-      elements.patternSvg.style.setProperty('opacity', state.patternType === 'none' ? '0' : state.patternOpacity.toString(), 'important');\
-    \}\
-    \
-    // Generate basic cover as SVG data URL\
-    function generateBasicCoverSVG() \{\
-      const isVertical = state.orientation === 'vertical';\
-      const width = isVertical ? 595 : 842;\
-      const height = isVertical ? 842 : 595;\
-      const color = state.basicCoverColor;\
-      \
-      // Calculate darker border color (darken by 15%)\
-      const rgb = hexToRgb(color);\
-      const darkerR = Math.max(0, Math.floor(rgb.r * 0.85));\
-      const darkerG = Math.max(0, Math.floor(rgb.g * 0.85));\
-      const darkerB = Math.max(0, Math.floor(rgb.b * 0.85));\
-      const borderColor = `rgb($\{darkerR\},$\{darkerG\},$\{darkerB\})`;\
-      \
-      // Box dimensions - positioned in upper portion\
-      const boxMargin = width * 0.12;\
-      const boxWidth = width - (boxMargin * 2);\
-      const boxHeight = isVertical ? height * 0.22 : height * 0.35;\
-      const boxY = height * 0.1;\
-      const borderRadius = 12;\
-      const borderWidth = 8;\
-      \
-      const svg = `\
-        <svg xmlns="http://www.w3.org/2000/svg" width="$\{width\}" height="$\{height\}" viewBox="0 0 $\{width\} $\{height\}">\
-          <rect width="$\{width\}" height="$\{height\}" fill="$\{color\}"/>\
-          <rect x="$\{boxMargin\}" y="$\{boxY\}" width="$\{boxWidth\}" height="$\{boxHeight\}" rx="$\{borderRadius\}" ry="$\{borderRadius\}" fill="$\{borderColor\}"/>\
-          <rect x="$\{boxMargin + borderWidth\}" y="$\{boxY + borderWidth\}" width="$\{boxWidth - borderWidth * 2\}" height="$\{boxHeight - borderWidth * 2\}" rx="$\{borderRadius - 2\}" ry="$\{borderRadius - 2\}" fill="white"/>\
-        </svg>\
-      `;\
-      \
-      return 'data:image/svg+xml;base64,' + btoa(svg);\
-    \}\
-    \
-    // Update cover preview in live preview\
-    function updateCoverPreview() \{\
-      // Update orientation class\
-      if (state.orientation === 'horizontal') \{\
-        elements.coverPreviewWindow.classList.add('horizontal');\
-      \} else \{\
-        elements.coverPreviewWindow.classList.remove('horizontal');\
-      \}\
-      \
-      // Hide cover preview if "none" selected\
-      if (state.coverDesign === 'none') \{\
-        elements.coverPreviewWindow.style.display = 'none';\
-        container.querySelector('.nb-previews-container .nb-preview-label').style.display = 'none';\
-        return;\
-      \} else \{\
-        elements.coverPreviewWindow.style.display = 'block';\
-        container.querySelector('.nb-previews-container .nb-preview-label').style.display = 'block';\
-      \}\
-      \
-      if (state.coverDesign === 'custom' && state.coverImageData) \{\
-        elements.coverPreviewContent.style.setProperty('background-image', `url($\{state.coverImageData\})`, 'important');\
-        elements.coverPreviewContent.style.setProperty('background-color', 'transparent', 'important');\
-        elements.coverPreviewContent.style.setProperty('background-position', `$\{state.coverImagePositionX\}% $\{state.coverImagePositionY\}%`, 'important');\
-        elements.coverPreviewContent.classList.add('draggable');\
-      \} else if (state.coverDesign === 'basic') \{\
-        const svgUrl = generateBasicCoverSVG();\
-        elements.coverPreviewContent.style.setProperty('background-image', `url("$\{svgUrl\}")`, 'important');\
-        elements.coverPreviewContent.style.setProperty('background-color', 'transparent', 'important');\
-        elements.coverPreviewContent.style.setProperty('background-position', 'center', 'important');\
-        elements.coverPreviewContent.classList.remove('draggable');\
-      \} else \{\
-        // bgcolor option\
-        elements.coverPreviewContent.style.setProperty('background-image', 'none', 'important');\
-        elements.coverPreviewContent.style.setProperty('background-color', state.backgroundColor, 'important');\
-        elements.coverPreviewContent.style.setProperty('background-position', 'center', 'important');\
-        elements.coverPreviewContent.classList.remove('draggable');\
-      \}\
-    \}\
-    \
-    // Update cover options visibility based on selection\
-    function updateCoverOptions() \{\
-      elements.coverUploadContainer.style.display = state.coverDesign === 'custom' ? 'block' : 'none';\
-      elements.coverBasicContainer.style.display = state.coverDesign === 'basic' ? 'block' : 'none';\
-      updateCoverPreview();\
-    \}\
-    \
-    // Handle cover image upload\
-    async function handleCoverUpload(file) \{\
-      if (!file) return;\
-      \
-      const isPDF = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');\
-      \
-      if (isPDF) \{\
-        // Handle PDF upload - convert first page to image\
-        const reader = new FileReader();\
-        reader.onload = async (e) => \{\
-          try \{\
-            const pdfjsLib = window['pdfjs-dist/build/pdf'];\
-            if (!pdfjsLib) \{\
-              // Load PDF.js if not already loaded\
-              await loadPDFJS();\
-            \}\
-            \
-            const typedArray = new Uint8Array(e.target.result);\
-            const pdf = await pdfjsLib.getDocument(typedArray).promise;\
-            const page = await pdf.getPage(1);\
-            \
-            const scale = 2; // High resolution\
-            const viewport = page.getViewport(\{ scale \});\
-            \
-            const canvas = document.createElement('canvas');\
-            canvas.width = viewport.width;\
-            canvas.height = viewport.height;\
-            const ctx = canvas.getContext('2d');\
-            \
-            await page.render(\{ canvasContext: ctx, viewport \}).promise;\
-            \
-            state.coverImageData = canvas.toDataURL('image/png');\
-            state.coverImageType = 'image';\
-            state.coverImageOrientation = viewport.width > viewport.height ? 'horizontal' : 'vertical';\
-            // Reset position to center when new image uploaded\
-            state.coverImagePositionX = 50;\
-            state.coverImagePositionY = 50;\
-            \
-            elements.coverFileName.textContent = file.name;\
-            elements.coverFileName.parentElement.classList.add('has-file');\
-            updateCoverPreview();\
-          \} catch (err) \{\
-            console.error('PDF processing error:', err);\
-            alert('Error processing PDF. Please try a different file.');\
-          \}\
-        \};\
-        reader.readAsArrayBuffer(file);\
-      \} else \{\
-        // Handle image upload\
-        const reader = new FileReader();\
-        reader.onload = (e) => \{\
-          const img = new Image();\
-          img.onload = () => \{\
-            state.coverImageData = e.target.result;\
-            state.coverImageType = 'image';\
-            state.coverImageOrientation = img.width > img.height ? 'horizontal' : 'vertical';\
-            // Reset position to center when new image uploaded\
-            state.coverImagePositionX = 50;\
-            state.coverImagePositionY = 50;\
-            \
-            elements.coverFileName.textContent = file.name;\
-            elements.coverFileName.parentElement.classList.add('has-file');\
-            updateCoverPreview();\
-          \};\
-          img.src = e.target.result;\
-        \};\
-        reader.readAsDataURL(file);\
-      \}\
-    \}\
-    \
-    // Load PDF.js library dynamically\
-    async function loadPDFJS() \{\
-      return new Promise((resolve, reject) => \{\
-        if (window['pdfjs-dist/build/pdf']) \{\
-          resolve();\
-          return;\
-        \}\
-        const script = document.createElement('script');\
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';\
-        script.onload = () => \{\
-          window['pdfjs-dist/build/pdf'].GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';\
-          resolve();\
-        \};\
-        script.onerror = reject;\
-        document.head.appendChild(script);\
-      \});\
-    \}\
-    \
-    // Sync color inputs\
-    function syncColorInputs(colorInput, textInput, stateKey) \{\
-      colorInput.addEventListener('input', (e) => \{\
-        state[stateKey] = e.target.value;\
-        textInput.value = e.target.value;\
-        updatePreview();\
-      \});\
-      textInput.addEventListener('input', (e) => \{\
-        if (/^#[0-9A-Fa-f]\{6\}$/.test(e.target.value)) \{\
-          state[stateKey] = e.target.value;\
-          colorInput.value = e.target.value;\
-          updatePreview();\
-        \}\
-      \});\
-    \}\
-    \
-    // PDF Generation\
-    async function generatePDF(onProgress) \{\
-      onProgress(5, 'Initializing...');\
-      \
-      const \{ jsPDF \} = window.jspdf;\
-      const isVertical = state.orientation === 'vertical';\
-      const pageWidth = isVertical ? 595 : 842;\
-      const pageHeight = isVertical ? 842 : 595;\
-      \
-      const doc = new jsPDF(\{\
-        orientation: isVertical ? 'portrait' : 'landscape',\
-        unit: 'pt',\
-        format: 'a4',\
-        compress: true\
-      \});\
-      \
-      onProgress(10, 'Setting up fonts...');\
-      \
-      // Check if using a built-in font or custom font\
-      const useBuiltInFont = isBuiltInFont(state.tabFont);\
-      \
-      // Set default font for built-in fonts\
-      if (useBuiltInFont) \{\
-        doc.setFont(state.tabFont, 'normal');\
-      \} else \{\
-        doc.setFont('helvetica', 'normal');\
-      \}\
-      \
-      const tabWidth = isVertical ? 35 : 30;\
-      const tabHeight = isVertical ? (pageHeight - 100) / 12 : (pageHeight - 80) / 12;\
-      const pageMargin = 20;\
-      const spiralWidth = 30;\
-      const cornerRadius = 8;\
-      \
-      // Calculate uniform font size based on longest label\
-      function calculateUniformFontSize(maxHeight, maxWidth) \{\
-        let longestLabelLength = 1;\
-        for (let i = 0; i < state.tabCount; i++) \{\
-          const label = state.tabLabels[i] || '';\
-          if (label.length > longestLabelLength) \{\
-            longestLabelLength = label.length;\
-          \}\
-        \}\
-        // Calculate font size to fit the longest label with padding\
-        // maxHeight is the tab height, add extra padding to keep text away from edges\
-        const maxFontByHeight = (maxHeight - 12) / longestLabelLength * 1.5;\
-        // maxWidth is the visible tab width - keep text away from horizontal edges too\
-        const maxFontByWidth = maxWidth * 0.7;\
-        \
-        // Smart adaptation: reduce max font size based on tab count\
-        // Base max is 11pt, reduce for higher tab counts\
-        let maxFontSize = 11;\
-        if (state.tabCount === 12) \{\
-          maxFontSize = 9; // Reduce by 2 points for 12 tabs\
-        \} else if (state.tabCount >= 10) \{\
-          maxFontSize = 10; // Reduce by 1 point for 10-11 tabs\
-        \}\
-        \
-        // Cap font size to ensure it fits comfortably\
-        return Math.max(5, Math.min(maxFontSize, maxFontByHeight, maxFontByWidth));\
-      \}\
-      \
-      // Render text as image using canvas (for custom fonts)\
-      // Creates a vertical text image that reads from top to bottom\
-      async function renderTextAsImage(text, fontSize, tabWidth, tabHeight) \{\
-        return new Promise((resolve) => \{\
-          const scale = 4; // High resolution for crisp text\
-          const canvas = document.createElement('canvas');\
-          const ctx = canvas.getContext('2d');\
-          \
-          // Canvas is the size of the tab area where text will go\
-          // Width = narrow dimension (tab width), Height = tall dimension (tab height)\
-          canvas.width = tabWidth * scale;\
-          canvas.height = tabHeight * scale;\
-          \
-          // Clear with transparency\
-          ctx.clearRect(0, 0, canvas.width, canvas.height);\
-          \
-          // Set up text rendering with bold/italic support\
-          const fontFamily = getFontFamily(state.tabFont);\
-          const fontWeight = state.fontBold ? 'bold' : 'normal';\
-          const fontStyle = state.fontItalic ? 'italic' : 'normal';\
-          ctx.font = `$\{fontStyle\} $\{fontWeight\} $\{fontSize * scale\}px $\{fontFamily\}`;\
-          ctx.fillStyle = 'white';\
-          ctx.textAlign = 'center';\
-          ctx.textBaseline = 'middle';\
-          \
-          // No text shadow\
-          \
-          // Move to center, rotate +90 degrees (text reads top to bottom)\
-          ctx.translate(canvas.width / 2, canvas.height / 2);\
-          ctx.rotate(Math.PI / 2);\
-          \
-          // Draw text (after rotation, text flows along the height)\
-          ctx.fillText(text, 0, 0);\
-          \
-          resolve(canvas.toDataURL('image/png'));\
-        \});\
-      \}\
-      \
-      // Pre-render all tab labels as images if using custom font\
-      const tabLabelImages = \{\};\
-      \
-      function drawPattern(x, y, width, height, type, color) \{\
-        const rgb = hexToRgb(color);\
-        doc.setDrawColor(rgb.r, rgb.g, rgb.b);\
-        doc.setLineWidth(0.5);\
-        \
-        // Grid spacing\
-        const gridSize = 18; // Slightly smaller grid\
-        const dotSpacing = 20;\
-        const lineSpacing = 24;\
-        \
-        switch (type) \{\
-          case 'square':\
-            // Center the grid\
-            const sqOffsetX = ((width % gridSize) / 2);\
-            const sqOffsetY = ((height % gridSize) / 2);\
-            for (let px = x + sqOffsetX; px < x + width - gridSize/2; px += gridSize) \{\
-              for (let py = y + sqOffsetY; py < y + height - gridSize/2; py += gridSize) \{\
-                doc.rect(px, py, gridSize, gridSize);\
-              \}\
-            \}\
-            break;\
-          case 'dot':\
-            // Centered dots with 18% smaller radius (1.5 * 0.82 = 1.23)\
-            doc.setFillColor(rgb.r, rgb.g, rgb.b);\
-            const dotOffsetX = ((width % dotSpacing) / 2) + dotSpacing / 2;\
-            const dotOffsetY = ((height % dotSpacing) / 2) + dotSpacing / 2;\
-            for (let px = x + dotOffsetX; px < x + width; px += dotSpacing) \{\
-              for (let py = y + dotOffsetY; py < y + height; py += dotSpacing) \{\
-                doc.circle(px, py, 1.23, 'F');\
-              \}\
-            \}\
-            break;\
-          case 'ruled':\
-            // Center ruled lines\
-            const ruledOffsetY = ((height % lineSpacing) / 2);\
-            for (let py = y + ruledOffsetY + lineSpacing; py < y + height; py += lineSpacing) \{\
-              doc.line(x, py, x + width, py);\
-            \}\
-            break;\
-          case 'margin':\
-            // Margin ruled: horizontal lines with vertical margin line\
-            const marginRgb = hexToRgb(state.marginColor);\
-            const marginOffsetY = ((height % lineSpacing) / 2);\
-            // Draw horizontal lines\
-            for (let py = y + marginOffsetY + lineSpacing; py < y + height; py += lineSpacing) \{\
-              doc.line(x, py, x + width, py);\
-            \}\
-            // Draw vertical margin line (about 12% from left)\
-            doc.setDrawColor(marginRgb.r, marginRgb.g, marginRgb.b);\
-            doc.setLineWidth(1);\
-            const marginX = x + (width * 0.12);\
-            doc.line(marginX, y, marginX, y + height);\
-            break;\
-          case 'cornell':\
-            doc.setLineWidth(1);\
-            doc.line(x + width * 0.3, y, x + width * 0.3, y + height * 0.75);\
-            doc.line(x, y + height * 0.75, x + width, y + height * 0.75);\
-            break;\
-        \}\
-      \}\
-      \
-      function drawPage(pageIndex, hasCoverPage) \{\
-        const bgRgb = hexToRgb(state.backgroundColor);\
-        doc.setFillColor(bgRgb.r, bgRgb.g, bgRgb.b);\
-        doc.rect(0, 0, pageWidth, pageHeight, 'F');\
-        \
-        // Calculate dimensions - page extends beyond left edge and overlaps tabs\
-        const pageMarginLeft = -20; // Negative to extend beyond left edge\
-        const pageMarginTop = 15;\
-        const pageMarginBottom = 15;\
-        // For horizontal orientation, reduce right edge margin to grow page right\
-        const rightEdgeMargin = isVertical ? 12 : 8;\
-        const tabTotalWidth = 50; // Total tab width\
-        // For horizontal orientation, reduce visible tab width (page covers more of tabs)\
-        const tabVisibleWidth = isVertical ? 28 : 24;\
-        const actualTabHeight = (pageHeight - pageMarginTop - pageMarginBottom) / state.tabCount;\
-        \
-        // Calculate uniform font size for all tabs\
-        const uniformFontSize = calculateUniformFontSize(actualTabHeight - 2, tabVisibleWidth);\
-        \
-        // FIXED X position for ALL text - this is the vertical line all text will align to\
-        // Position it in the center of the visible tab area, shifted slightly left\
-        // For horizontal orientation, shift text more to the right\
-        const textShift = isVertical ? 7 : 5;\
-        const fixedTextX = pageWidth - rightEdgeMargin - (tabVisibleWidth / 2) - textShift;\
-        \
-        // Page number offset depends on whether cover page exists\
-        const pageOffset = hasCoverPage ? 2 : 1;\
-        \
-        // Draw tabs FIRST (behind the page) - nudged left to show background on right\
-        for (let i = state.tabCount - 1; i >= 0; i--) \{\
-          const tabColor = hexToRgb(getTabColor(i));\
-          const tabY = pageMarginTop + (i * actualTabHeight);\
-          const tabX = pageWidth - tabTotalWidth - rightEdgeMargin;\
-          const tabW = tabTotalWidth;\
-          const tabH = actualTabHeight - 2;\
-          const isCurrentTab = (i === pageIndex);\
-          \
-          // Tab shadow - soft blur for current tab, slight down+right offset\
-          if (isCurrentTab) \{\
-            // Soft multi-layer drop shadow for active tab (more layers, lower opacity, slight offset)\
-            doc.setFillColor(0, 0, 0);\
-            doc.setGState(new doc.GState(\{ opacity: 0.08 \}));\
-            doc.roundedRect(tabX + 5, tabY + 5, tabW + 2, tabH + 2, 8, 8, 'F');\
-            doc.setGState(new doc.GState(\{ opacity: 0.12 \}));\
-            doc.roundedRect(tabX + 4, tabY + 4, tabW + 1, tabH + 1, 7, 7, 'F');\
-            doc.setGState(new doc.GState(\{ opacity: 0.15 \}));\
-            doc.roundedRect(tabX + 3, tabY + 3, tabW, tabH, 6, 6, 'F');\
-            doc.setGState(new doc.GState(\{ opacity: 0.2 \}));\
-            doc.roundedRect(tabX + 2, tabY + 2, tabW, tabH, 6, 6, 'F');\
-            doc.setGState(new doc.GState(\{ opacity: 1 \}));\
-          \} else \{\
-            doc.setFillColor(tabColor.r * 0.6, tabColor.g * 0.6, tabColor.b * 0.6);\
-            doc.roundedRect(tabX + 2, tabY + 2, tabW, tabH, 6, 6, 'F');\
-          \}\
-          \
-          // Tab - brighter for current tab\
-          if (isCurrentTab) \{\
-            // Slightly brighter color for active tab\
-            const brightenFactor = 1.15;\
-            doc.setFillColor(\
-              Math.min(255, tabColor.r * brightenFactor), \
-              Math.min(255, tabColor.g * brightenFactor), \
-              Math.min(255, tabColor.b * brightenFactor)\
-            );\
-          \} else \{\
-            doc.setFillColor(tabColor.r, tabColor.g, tabColor.b);\
-          \}\
-          doc.roundedRect(tabX, tabY, tabW, tabH, 6, 6, 'F');\
-          \
-          // Label - ALL tabs use the exact same X position for perfect vertical alignment\
-          if (state.tabLabels[i]) \{\
-            if (useBuiltInFont) \{\
-              // Use native text rendering for built-in fonts\
-              doc.setFont(state.tabFont, 'normal');\
-              doc.setFontSize(uniformFontSize);\
-              doc.setTextColor(255, 255, 255);\
-              \
-              // Get the text width (which becomes height after -90 rotation)\
-              var textWidth = doc.getTextWidth(state.tabLabels[i]);\
-              \
-              // Calculate the center Y position of this tab\
-              var tabCenterY = tabY + (tabH / 2);\
-              \
-              // When rotating -90 degrees, text is drawn from its anchor point going upward\
-              // To center the text within the tab, we need to start at center and offset DOWN by half text width\
-              var textY = tabCenterY - (textWidth / 2);\
-              \
-              doc.text(state.tabLabels[i], fixedTextX, textY, \{\
-                angle: -90\
-              \});\
-            \} else if (tabLabelImages[i]) \{\
-              // Use pre-rendered image for custom fonts\
-              // Image is already rotated, just place it centered in the tab\
-              try \{\
-                const imgWidth = tabVisibleWidth - 6;\
-                const imgHeight = tabH - 10;\
-                // For horizontal orientation, shift image more to the right\
-                const imgShift = isVertical ? 1 : 3;\
-                const imgX = pageWidth - rightEdgeMargin - tabVisibleWidth - imgShift;\
-                const imgY = tabY + 5;\
-                doc.addImage(tabLabelImages[i], 'PNG', imgX, imgY, imgWidth, imgHeight);\
-              \} catch (err) \{\
-                console.error('Error adding label image:', err);\
-              \}\
-            \}\
-          \}\
-          \
-          // Page numbers offset depends on cover page\
-          doc.link(tabX, tabY, tabW, tabH, \{ pageNumber: i + pageOffset \});\
-        \}\
-        \
-        // Draw main page (overlapping tabs, extending beyond left edge)\
-        const pageRgb = hexToRgb(state.pageColor);\
-        const pageX = pageMarginLeft;\
-        const pageY = pageMarginTop;\
-        const pageW = pageWidth - pageMarginLeft - tabVisibleWidth - rightEdgeMargin - 5;\
-        const pageH = pageHeight - pageMarginTop - pageMarginBottom;\
-        \
-        // Page shadow\
-        doc.setFillColor(0, 0, 0);\
-        doc.setGState(new doc.GState(\{ opacity: 0.1 \}));\
-        doc.roundedRect(pageX + 3, pageY + 3, pageW, pageH, cornerRadius, cornerRadius, 'F');\
-        doc.setGState(new doc.GState(\{ opacity: 1 \}));\
-        \
-        // Page background - only round right corners since left is cropped\
-        doc.setFillColor(pageRgb.r, pageRgb.g, pageRgb.b);\
-        doc.roundedRect(pageX, pageY, pageW, pageH, cornerRadius, cornerRadius, 'F');\
-        \
-        // Draw pattern on page with opacity\
-        if (state.patternType !== 'none') \{\
-          doc.setGState(new doc.GState(\{ opacity: state.patternOpacity \}));\
-          drawPattern(pageX + 30, pageY + 15, pageW - 45, pageH - 30, state.patternType, state.patternColor);\
-          doc.setGState(new doc.GState(\{ opacity: 1 \}));\
-        \}\
-      \}\
-      \
-      // Pre-render tab labels as images for custom fonts\
-      onProgress(12, 'Rendering text labels...');\
-      const pageMarginTop = 15;\
-      const pageMarginBottom = 15;\
-      const actualTabHeight = (pageHeight - pageMarginTop - pageMarginBottom) / state.tabCount;\
-      const tabVisibleWidth = 28;\
-      const uniformFontSize = calculateUniformFontSize(actualTabHeight - 2, tabVisibleWidth);\
-      \
-      // Only pre-render if using custom font (not built-in)\
-      if (!useBuiltInFont) \{\
-        onProgress(13, 'Rendering custom font labels...');\
-        for (let i = 0; i < state.tabCount; i++) \{\
-          if (state.tabLabels[i]) \{\
-            const imgData = await renderTextAsImage(\
-              state.tabLabels[i],\
-              uniformFontSize * 1.2, // Reduced size to prevent cropping\
-              tabVisibleWidth - 6,\
-              actualTabHeight - 10\
-            );\
-            tabLabelImages[i] = imgData;\
-          \}\
-        \}\
-      \}\
-      \
-      // Draw cover page function\
-      async function drawCoverPage() \{\
-        const bgRgb = hexToRgb(state.backgroundColor);\
-        doc.setFillColor(bgRgb.r, bgRgb.g, bgRgb.b);\
-        doc.rect(0, 0, pageWidth, pageHeight, 'F');\
-        \
-        const centerX = pageWidth / 2;\
-        const centerY = pageHeight / 2;\
-        \
-        // Draw basic cover design\
-        if (state.coverDesign === 'basic') \{\
-          const color = hexToRgb(state.basicCoverColor);\
-          \
-          // Fill background with cover color\
-          doc.setFillColor(color.r, color.g, color.b);\
-          doc.rect(0, 0, pageWidth, pageHeight, 'F');\
-          \
-          // Calculate darker border color (darken by 15%)\
-          const darkerR = Math.max(0, Math.floor(color.r * 0.85));\
-          const darkerG = Math.max(0, Math.floor(color.g * 0.85));\
-          const darkerB = Math.max(0, Math.floor(color.b * 0.85));\
-          \
-          // Box dimensions - positioned in upper portion\
-          const boxMargin = pageWidth * 0.12;\
-          const boxWidth = pageWidth - (boxMargin * 2);\
-          const boxHeight = isVertical ? pageHeight * 0.22 : pageHeight * 0.35;\
-          const boxY = pageHeight * 0.1;\
-          const borderRadius = 12;\
-          const borderWidth = 8;\
-          \
-          // Draw border (darker color)\
-          doc.setFillColor(darkerR, darkerG, darkerB);\
-          doc.roundedRect(boxMargin, boxY, boxWidth, boxHeight, borderRadius, borderRadius, 'F');\
-          \
-          // Draw white inner box\
-          doc.setFillColor(255, 255, 255);\
-          doc.roundedRect(\
-            boxMargin + borderWidth, \
-            boxY + borderWidth, \
-            boxWidth - borderWidth * 2, \
-            boxHeight - borderWidth * 2, \
-            borderRadius - 2, \
-            borderRadius - 2, \
-            'F'\
-          );\
-        \}\
-        // If custom cover image is uploaded\
-        else if (state.coverDesign === 'custom' && state.coverImageData) \{\
-          try \{\
-            // Load image to get dimensions\
-            const img = new Image();\
-            img.src = state.coverImageData;\
-            \
-            // Wait for image to load\
-            await new Promise((resolve) => \{\
-              if (img.complete) resolve();\
-              else img.onload = resolve;\
-            \});\
-            \
-            // Check if image needs rotation\
-            const imgIsHorizontal = state.coverImageOrientation === 'horizontal';\
-            const notebookIsHorizontal = !isVertical;\
-            const needsRotation = imgIsHorizontal !== notebookIsHorizontal;\
-            \
-            // Create canvas for cropping based on position\
-            const canvas = document.createElement('canvas');\
-            const ctx = canvas.getContext('2d');\
-            canvas.width = pageWidth * 2;  // Higher resolution\
-            canvas.height = pageHeight * 2;\
-            \
-            let imgW = img.width;\
-            let imgH = img.height;\
-            \
-            if (needsRotation) \{\
-              // Swap dimensions for rotation\
-              [imgW, imgH] = [imgH, imgW];\
-            \}\
-            \
-            // Calculate scaled dimensions to cover the page (cover mode)\
-            const pageRatio = pageWidth / pageHeight;\
-            const imgRatio = imgW / imgH;\
-            \
-            let drawW, drawH;\
-            if (imgRatio > pageRatio) \{\
-              // Image is wider - fit height, crop width\
-              drawH = canvas.height;\
-              drawW = drawH * imgRatio;\
-            \} else \{\
-              // Image is taller - fit width, crop height\
-              drawW = canvas.width;\
-              drawH = drawW / imgRatio;\
-            \}\
-            \
-            // Calculate position offset based on user's drag position\
-            const maxOffsetX = drawW - canvas.width;\
-            const maxOffsetY = drawH - canvas.height;\
-            const offsetX = -(state.coverImagePositionX / 100) * maxOffsetX;\
-            const offsetY = -(state.coverImagePositionY / 100) * maxOffsetY;\
-            \
-            if (needsRotation) \{\
-              ctx.translate(canvas.width / 2, canvas.height / 2);\
-              ctx.rotate(Math.PI / 2);\
-              // After rotation, swap draw dimensions\
-              ctx.drawImage(img, offsetY - drawH / 2, offsetX - drawW / 2, drawH, drawW);\
-            \} else \{\
-              ctx.drawImage(img, offsetX, offsetY, drawW, drawH);\
-            \}\
-            \
-            const croppedData = canvas.toDataURL('image/jpeg', 0.9);\
-            doc.addImage(croppedData, 'JPEG', 0, 0, pageWidth, pageHeight);\
-          \} catch (err) \{\
-            console.error('Error adding cover image:', err);\
-            // Fallback to background color only\
-          \}\
-        \}\
-        \
-        // Add navigation link to page 2 (right edge, middle) - only if cover page exists\
-        const linkSize = 50;\
-        doc.link(pageWidth - 30, centerY - linkSize / 2, 30, linkSize, \{ pageNumber: 2 \});\
-      \}\
-      \
-      // Check if we need a cover page\
-      const hasCoverPage = state.coverDesign !== 'none';\
-      \
-      if (hasCoverPage) \{\
-        onProgress(15, 'Generating cover page...');\
-        await drawCoverPage();\
-      \}\
-      \
-      onProgress(18, 'Generating tab pages...');\
-      \
-      // Generate tab pages\
-      for (let i = 0; i < state.tabCount; i++) \{\
-        if (hasCoverPage || i > 0) \{\
-          doc.addPage();\
-        \}\
-        drawPage(i, hasCoverPage);\
-        \
-        // Add navigation link to cover page (top edge, middle) - only if cover exists\
-        if (hasCoverPage) \{\
-          const linkSize = 50;\
-          doc.link(pageWidth / 2 - linkSize / 2, 0, linkSize, 20, \{ pageNumber: 1 \});\
-        \}\
-        \
-        const progress = 18 + Math.round((i + 1) / state.tabCount * 70);\
-        onProgress(progress, 'Creating page ' + (i + 1) + ' of ' + state.tabCount + '...');\
-        await new Promise(function(resolve) \{ setTimeout(resolve, 50); \});\
-      \}\
-      \
-      onProgress(90, 'Finalizing PDF...');\
-      await new Promise(function(resolve) \{ setTimeout(resolve, 100); \});\
-      \
-      onProgress(95, 'Compressing...');\
-      const blob = doc.output('blob');\
-      \
-      onProgress(100, 'Complete!');\
-      return blob;\
-    \}\
-    \
-    async function handleExport() \{\
-      elements.exportBtn.disabled = true;\
-      elements.exportBtnText.textContent = 'Generating PDF...';\
-      elements.exportSpinner.style.display = 'block';\
-      elements.progressContainer.classList.add('visible');\
-      \
-      try \{\
-        const blob = await generatePDF((progress, status) => \{\
-          elements.progressBar.style.width = `$\{progress\}%`;\
-          elements.progressStatus.textContent = status;\
-          elements.progressPercent.textContent = `$\{progress\}%`;\
-        \});\
-        \
-        const url = URL.createObjectURL(blob);\
-        const a = document.createElement('a');\
-        a.href = url;\
-        a.download = 'custom-notebook.pdf';\
-        document.body.appendChild(a);\
-        a.click();\
-        document.body.removeChild(a);\
-        URL.revokeObjectURL(url);\
-        \
-        await new Promise(resolve => setTimeout(resolve, 500));\
-      \} catch (error) \{\
-        console.error('Export failed:', error);\
-        alert('Export failed. Please try again.');\
-      \}\
-      \
-      elements.exportBtn.disabled = false;\
-      elements.exportBtnText.textContent = '\uc0\u55357 \u56549  Export Interactive PDF';\
-      elements.exportSpinner.style.display = 'none';\
-      elements.progressContainer.classList.remove('visible');\
-      elements.progressBar.style.width = '0%';\
-    \}\
-    \
-    // Event listeners\
-    elements.orientation.addEventListener('change', (e) => \{\
-      state.orientation = e.target.value;\
-      updatePreview();\
-    \});\
-    \
-    elements.tabCount.addEventListener('change', (e) => \{\
-      state.tabCount = parseInt(e.target.value);\
-      state.activePreviewTab = Math.min(state.activePreviewTab, state.tabCount - 1);\
-      initTabLabels();\
-      updatePreview();\
-    \});\
-    \
-    elements.tabFont.addEventListener('change', (e) => \{\
-      state.tabFont = e.target.value;\
-      // If custom font selected but no font uploaded, show alert\
-      if (e.target.value === 'CustomFont' && !state.customFontLoaded) \{\
-        alert('Please upload a custom font file first.');\
-        state.tabFont = 'helvetica';\
-        elements.tabFont.value = 'helvetica';\
-      \}\
-      initTabLabels();\
-      updatePreview();\
-    \});\
-    \
-    // Custom font upload handler\
-    elements.customFontUpload.addEventListener('change', async (e) => \{\
-      const file = e.target.files[0];\
-      if (file) \{\
-        const fontName = file.name.replace(/\\.(ttf|otf|woff|woff2)$/i, '').replace(/[^a-zA-Z0-9]/g, '');\
-        state.customFontName = fontName;\
-        \
-        // Read font file as DataURL for FontFace API\
-        const reader = new FileReader();\
-        reader.onload = async (event) => \{\
-          try \{\
-            // Load font using FontFace API\
-            const fontFace = new FontFace(fontName, `url($\{event.target.result\})`);\
-            await fontFace.load();\
-            document.fonts.add(fontFace);\
-            \
-            state.customFontLoaded = true;\
-            \
-            // Update UI\
-            elements.fontFileName.textContent = file.name;\
-            elements.fontFileName.parentElement.classList.add('has-file');\
-            \
-            // Auto-select custom font option\
-            state.tabFont = 'CustomFont';\
-            elements.tabFont.value = 'CustomFont';\
-            \
-            initTabLabels();\
-            updatePreview();\
-          \} catch (err) \{\
-            console.error('Font loading error:', err);\
-            alert('Error loading font. Please try a different font file.');\
-          \}\
-        \};\
-        reader.readAsDataURL(file);\
-      \}\
-    \});\
-    \
-    elements.fontBold.addEventListener('change', (e) => \{\
-      state.fontBold = e.target.checked;\
-      updatePreview();\
-    \});\
-    \
-    elements.fontItalic.addEventListener('change', (e) => \{\
-      state.fontItalic = e.target.checked;\
-      updatePreview();\
-    \});\
-    \
-    elements.color1.addEventListener('input', (e) => \{\
-      state.customColors[0] = e.target.value;\
-      elements.color1Hex.value = e.target.value.toUpperCase();\
-      updatePreview();\
-    \});\
-    \
-    elements.color2.addEventListener('input', (e) => \{\
-      state.customColors[1] = e.target.value;\
-      elements.color2Hex.value = e.target.value.toUpperCase();\
-      updatePreview();\
-    \});\
-    \
-    elements.color3.addEventListener('input', (e) => \{\
-      state.customColors[2] = e.target.value;\
-      elements.color3Hex.value = e.target.value.toUpperCase();\
-      updatePreview();\
-    \});\
-    \
-    elements.color4.addEventListener('input', (e) => \{\
-      state.customColors[3] = e.target.value;\
-      elements.color4Hex.value = e.target.value.toUpperCase();\
-      updatePreview();\
-    \});\
-    \
-    // Hex input event listeners\
-    function isValidHex(hex) \{\
-      return /^#[0-9A-Fa-f]\{6\}$/.test(hex);\
-    \}\
-    \
-    elements.color1Hex.addEventListener('input', (e) => \{\
-      let value = e.target.value;\
-      if (!value.startsWith('#')) value = '#' + value;\
-      e.target.value = value.toUpperCase();\
-      if (isValidHex(value)) \{\
-        state.customColors[0] = value;\
-        elements.color1.value = value;\
-        updatePreview();\
-      \}\
-    \});\
-    \
-    elements.color2Hex.addEventListener('input', (e) => \{\
-      let value = e.target.value;\
-      if (!value.startsWith('#')) value = '#' + value;\
-      e.target.value = value.toUpperCase();\
-      if (isValidHex(value)) \{\
-        state.customColors[1] = value;\
-        elements.color2.value = value;\
-        updatePreview();\
-      \}\
-    \});\
-    \
-    elements.color3Hex.addEventListener('input', (e) => \{\
-      let value = e.target.value;\
-      if (!value.startsWith('#')) value = '#' + value;\
-      e.target.value = value.toUpperCase();\
-      if (isValidHex(value)) \{\
-        state.customColors[2] = value;\
-        elements.color3.value = value;\
-        updatePreview();\
-      \}\
-    \});\
-    \
-    elements.color4Hex.addEventListener('input', (e) => \{\
-      let value = e.target.value;\
-      if (!value.startsWith('#')) value = '#' + value;\
-      e.target.value = value.toUpperCase();\
-      if (isValidHex(value)) \{\
-        state.customColors[3] = value;\
-        elements.color4.value = value;\
-        updatePreview();\
-      \}\
-    \});\
-    \
-    elements.patternType.addEventListener('change', (e) => \{\
-      state.patternType = e.target.value;\
-      updatePreview();\
-    \});\
-    \
-    elements.patternOpacity.addEventListener('input', (e) => \{\
-      state.patternOpacity = parseInt(e.target.value) / 100;\
-      elements.opacityValue.textContent = e.target.value + '%';\
-      updatePreview();\
-    \});\
-    \
-    // Cover design event listener\
-    elements.coverDesign.addEventListener('change', (e) => \{\
-      state.coverDesign = e.target.value;\
-      updateCoverOptions();\
-    \});\
-    \
-    // Basic cover color listeners\
-    elements.basicCoverColor.addEventListener('input', (e) => \{\
-      state.basicCoverColor = e.target.value;\
-      elements.basicCoverColorText.value = e.target.value.toUpperCase();\
-      updateCoverPreview();\
-    \});\
-    \
-    elements.basicCoverColorText.addEventListener('input', (e) => \{\
-      let value = e.target.value;\
-      if (!value.startsWith('#')) value = '#' + value;\
-      e.target.value = value.toUpperCase();\
-      if (/^#[0-9A-Fa-f]\{6\}$/.test(value)) \{\
-        state.basicCoverColor = value;\
-        elements.basicCoverColor.value = value;\
-        updateCoverPreview();\
-      \}\
-    \});\
-    \
-    // Cover image upload listener\
-    elements.coverImageUpload.addEventListener('change', (e) => \{\
-      const file = e.target.files[0];\
-      if (file) \{\
-        handleCoverUpload(file);\
-      \}\
-    \});\
-    \
-    // Cover image drag to reposition\
-    var isDraggingCover = false;\
-    var dragStartX = 0;\
-    var dragStartY = 0;\
-    var startPosX = 50;\
-    var startPosY = 50;\
-    \
-    elements.coverPreviewContent.addEventListener('mousedown', (e) => \{\
-      if (state.coverDesign === 'custom' && state.coverImageData) \{\
-        isDraggingCover = true;\
-        dragStartX = e.clientX;\
-        dragStartY = e.clientY;\
-        startPosX = state.coverImagePositionX;\
-        startPosY = state.coverImagePositionY;\
-        e.preventDefault();\
-      \}\
-    \});\
-    \
-    elements.coverPreviewContent.addEventListener('touchstart', (e) => \{\
-      if (state.coverDesign === 'custom' && state.coverImageData) \{\
-        isDraggingCover = true;\
-        dragStartX = e.touches[0].clientX;\
-        dragStartY = e.touches[0].clientY;\
-        startPosX = state.coverImagePositionX;\
-        startPosY = state.coverImagePositionY;\
-      \}\
-    \}, \{ passive: true \});\
-    \
-    document.addEventListener('mousemove', (e) => \{\
-      if (isDraggingCover) \{\
-        const deltaX = e.clientX - dragStartX;\
-        const deltaY = e.clientY - dragStartY;\
-        \
-        // Convert pixel movement to percentage\
-        // Drag right = decrease X% (show more of left side)\
-        // Drag down = decrease Y% (show more of top)\
-        const sensitivity = 0.8;\
-        state.coverImagePositionX = Math.max(0, Math.min(100, startPosX - deltaX * sensitivity));\
-        state.coverImagePositionY = Math.max(0, Math.min(100, startPosY - deltaY * sensitivity));\
-        \
-        elements.coverPreviewContent.style.setProperty('background-position', `$\{state.coverImagePositionX\}% $\{state.coverImagePositionY\}%`, 'important');\
-      \}\
-    \});\
-    \
-    document.addEventListener('touchmove', (e) => \{\
-      if (isDraggingCover) \{\
-        const deltaX = e.touches[0].clientX - dragStartX;\
-        const deltaY = e.touches[0].clientY - dragStartY;\
-        \
-        const sensitivity = 0.8;\
-        state.coverImagePositionX = Math.max(0, Math.min(100, startPosX - deltaX * sensitivity));\
-        state.coverImagePositionY = Math.max(0, Math.min(100, startPosY - deltaY * sensitivity));\
-        \
-        elements.coverPreviewContent.style.setProperty('background-position', `$\{state.coverImagePositionX\}% $\{state.coverImagePositionY\}%`, 'important');\
-      \}\
-    \}, \{ passive: true \});\
-    \
-    document.addEventListener('mouseup', () => \{\
-      isDraggingCover = false;\
-    \});\
-    \
-    document.addEventListener('touchend', () => \{\
-      isDraggingCover = false;\
-    \});\
-    \
-    syncColorInputs(elements.backgroundColor, elements.backgroundColorText, 'backgroundColor');\
-    syncColorInputs(elements.pageColor, elements.pageColorText, 'pageColor');\
-    syncColorInputs(elements.patternColor, elements.patternColorText, 'patternColor');\
-    syncColorInputs(elements.marginColor, elements.marginColorText, 'marginColor');\
-    \
-    elements.exportBtn.addEventListener('click', handleExport);\
-    \
-    // Initialize\
-    initPresets();\
-    initTabLabels();\
-    updateCoverOptions();\
-    updatePreview();\
-    \
-    // Force a re-render after a short delay to ensure cover preview loads\
-    setTimeout(function() \{\
-      updateCoverPreview();\
-      updatePreview();\
-    \}, 100);\
-    \
-  \})();\
-  </script>\
-}
+  <div class="notebook-builder">
+    <div class="nb-container">
+    <header>
+      <h1>Notebook Builder</h1>
+      <p>DESIGN THE PERFECT PDF</p>
+    </header>
+    
+    <div class="nb-main-grid">
+      <!-- Controls Panel -->
+      <div class="nb-glass-panel">
+        <!-- Layout Section -->
+        <div class="nb-section">
+          <h3 class="nb-section-title">📐 Layout</h3>
+          <div class="nb-grid-2">
+            <div>
+              <label class="nb-label">Orientation</label>
+              <select id="orientation" class="nb-select">
+                <option value="vertical">Vertical (Portrait)</option>
+                <option value="horizontal">Horizontal (Landscape)</option>
+              </select>
+            </div>
+            <div>
+              <label class="nb-label">Number of Tabs</label>
+              <select id="tabCount" class="nb-select">
+                <option value="1">1 Tab</option>
+                <option value="2">2 Tabs</option>
+                <option value="3">3 Tabs</option>
+                <option value="4">4 Tabs</option>
+                <option value="5">5 Tabs</option>
+                <option value="6" selected>6 Tabs</option>
+                <option value="7">7 Tabs</option>
+                <option value="8">8 Tabs</option>
+                <option value="9">9 Tabs</option>
+                <option value="10">10 Tabs</option>
+                <option value="11">11 Tabs</option>
+                <option value="12">12 Tabs</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cover Page Section -->
+        <div class="nb-section">
+          <h3 class="nb-section-title">📔 Cover Page</h3>
+          <div style="margin-bottom: 0.75rem !important;">
+            <label class="nb-label">Cover Type</label>
+            <select id="coverDesign" class="nb-select">
+              <option value="basic" selected>Basic</option>
+              <option value="bgcolor">Background Color Only</option>
+              <option value="custom">Upload Image</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+          <div id="coverBasicContainer">
+            <label class="nb-label">Cover Color</label>
+            <div style="display: flex !important; gap: 0.5rem !important; align-items: center !important;">
+              <input type="color" id="basicCoverColor" class="nb-color-swatch" value="#E8C4C4">
+              <input type="text" id="basicCoverColorText" class="nb-hex-input" value="#E8C4C4" maxlength="7" placeholder="#HEX">
+            </div>
+          </div>
+          <div id="coverUploadContainer" style="display: none !important;">
+            <label class="nb-label">Upload Cover Image</label>
+            <div class="nb-file-upload-wrapper">
+              <input type="file" id="coverImageUpload" class="nb-file-input" accept="image/*,.pdf">
+              <label for="coverImageUpload" class="nb-file-label">
+                <span id="coverFileName">Choose image or PDF...</span>
+              </label>
+            </div>
+            <p style="color: rgba(255,255,255,0.5) !important; font-size: 0.7rem !important; margin-top: 0.25rem !important;">Accepts images or single-page PDFs</p>
+          </div>
+        </div>
+        
+        <!-- Tab Labels Section -->
+        <div class="nb-section">
+          <h3 class="nb-section-title">🏷️ Tab Labels</h3>
+          <div class="nb-grid-3" style="margin-bottom: 0.75rem !important;">
+            <div>
+              <label class="nb-label">Font</label>
+              <select id="tabFont" class="nb-select">
+                <option value="Arial" selected>Arial</option>
+                <option value="Arial Black">Arial Black</option>
+                <option value="Bookman">Bookman</option>
+                <option value="Comic Sans MS">Comic Sans MS</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Garamond">Garamond</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Impact">Impact</option>
+                <option value="Palatino">Palatino</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Trebuchet MS">Trebuchet MS</option>
+                <option value="Verdana">Verdana</option>
+                <option value="CustomFont">— Upload Font —</option>
+              </select>
+            </div>
+            <div>
+              <label class="nb-label">Style</label>
+              <div class="nb-style-toggles">
+                <label class="nb-toggle-btn">
+                  <input type="checkbox" id="fontBold">
+                  <span class="nb-toggle-label"><strong>B</strong></span>
+                </label>
+                <label class="nb-toggle-btn">
+                  <input type="checkbox" id="fontItalic">
+                  <span class="nb-toggle-label"><em>I</em></span>
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="nb-label">Custom Font</label>
+              <div class="nb-file-upload-wrapper">
+                <input type="file" id="customFontUpload" class="nb-file-input" accept=".ttf,.otf,.woff,.woff2">
+                <label for="customFontUpload" class="nb-file-label">
+                  <span id="fontFileName">Choose file...</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div id="tabLabelsContainer" class="nb-tab-labels-grid"></div>
+        </div>
+        
+        <!-- Color Presets Section -->
+        <div class="nb-section">
+          <h3 class="nb-section-title">🎨 Tab Colors</h3>
+          <div id="presetGrid" class="nb-preset-grid"></div>
+          <label class="nb-label">Customize Colors</label>
+          <div class="nb-custom-colors">
+            <div class="nb-custom-color-item">
+              <input type="color" id="color1" class="nb-color-swatch" value="#E74C3C">
+              <input type="text" id="color1Hex" class="nb-hex-input" value="#E74C3C" maxlength="7" placeholder="#HEX">
+              <span class="nb-custom-color-label">1,5,9</span>
+            </div>
+            <div class="nb-custom-color-item">
+              <input type="color" id="color2" class="nb-color-swatch" value="#E67E22">
+              <input type="text" id="color2Hex" class="nb-hex-input" value="#E67E22" maxlength="7" placeholder="#HEX">
+              <span class="nb-custom-color-label">2,6,10</span>
+            </div>
+            <div class="nb-custom-color-item">
+              <input type="color" id="color3" class="nb-color-swatch" value="#F1C40F">
+              <input type="text" id="color3Hex" class="nb-hex-input" value="#F1C40F" maxlength="7" placeholder="#HEX">
+              <span class="nb-custom-color-label">3,7,11</span>
+            </div>
+            <div class="nb-custom-color-item">
+              <input type="color" id="color4" class="nb-color-swatch" value="#9B59B6">
+              <input type="text" id="color4Hex" class="nb-hex-input" value="#9B59B6" maxlength="7" placeholder="#HEX">
+              <span class="nb-custom-color-label">4,8,12</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Page Style Section -->
+        <div class="nb-section">
+          <h3 class="nb-section-title">📄 Page Style</h3>
+          <div class="nb-grid-2" style="margin-bottom: 1rem !important;">
+            <div>
+              <label class="nb-label">Background Color</label>
+              <div class="nb-color-input-group">
+                <input type="color" id="backgroundColor" class="nb-color-swatch" value="#2C3E50">
+                <input type="text" id="backgroundColorText" class="nb-input" value="#2C3E50" style="flex: 1 !important;">
+              </div>
+            </div>
+            <div>
+              <label class="nb-label">Page Color</label>
+              <div class="nb-color-input-group">
+                <input type="color" id="pageColor" class="nb-color-swatch" value="#FFFEF5">
+                <input type="text" id="pageColorText" class="nb-input" value="#FFFEF5" style="flex: 1 !important;">
+              </div>
+            </div>
+          </div>
+          <div class="nb-grid-2">
+            <div>
+              <label class="nb-label">Pattern Type</label>
+              <select id="patternType" class="nb-select">
+                <option value="none">None</option>
+                <option value="square">Square Grid</option>
+                <option value="dot" selected>Dot Grid</option>
+                <option value="ruled">Ruled</option>
+                <option value="margin">Margin Ruled</option>
+                <option value="cornell">Cornell</option>
+              </select>
+            </div>
+            <div>
+              <label class="nb-label">Pattern Color</label>
+              <div class="nb-color-input-group">
+                <input type="color" id="patternColor" class="nb-color-swatch" value="#D4D4D4">
+                <input type="text" id="patternColorText" class="nb-input" value="#D4D4D4" style="flex: 1 !important;">
+              </div>
+            </div>
+          </div>
+          <div class="nb-grid-2" style="margin-top: 1rem !important;">
+            <div>
+              <label class="nb-label">Pattern Opacity: <span id="opacityValue">50%</span></label>
+              <input type="range" id="patternOpacity" class="nb-range" min="0" max="100" value="50">
+            </div>
+            <div id="marginColorContainer" style="display: none !important;">
+              <label class="nb-label">Margin Line Color</label>
+              <div class="nb-color-input-group">
+                <input type="color" id="marginColor" class="nb-color-swatch" value="#E57373">
+                <input type="text" id="marginColorText" class="nb-input" value="#E57373" style="flex: 1 !important;">
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Export Button -->
+        <div style="padding-top: 1rem !important;">
+          <button id="exportBtn" class="nb-export-btn">
+            <span id="exportBtnText">📥 Export Interactive PDF</span>
+            <div id="exportSpinner" class="nb-spinner" style="display: none !important;"></div>
+          </button>
+          <div id="progressContainer" class="nb-progress-container">
+            <div class="nb-progress-bar-bg">
+              <div id="progressBar" class="nb-progress-bar-fill"></div>
+            </div>
+            <div class="nb-progress-info">
+              <span id="progressStatus" class="nb-progress-status">Starting...</span>
+              <span id="progressPercent" class="nb-progress-percent">0%</span>
+            </div>
+          </div>
+          <p class="nb-export-note">Optimized for iPad</p>
+        </div>
+      </div>
+      
+      <!-- Preview Panel -->
+      <div class="nb-glass-panel">
+        <h3 class="nb-preview-title">👁️ Live Preview</h3>
+        <p class="nb-preview-subtitle">Click tabs to preview different pages</p>
+        
+        <div class="nb-previews-container">
+          <!-- Cover Preview Window -->
+          <div class="nb-preview-label">Cover Page</div>
+          <div id="coverPreviewWindow" class="nb-cover-preview-window">
+            <div id="coverPreviewContent" class="nb-cover-preview-content"></div>
+          </div>
+          
+          <!-- Notebook Preview Window -->
+          <div class="nb-preview-label" style="margin-top: 1rem !important;">Notebook Pages</div>
+          <div id="notebookPreview" class="nb-notebook-preview vertical">
+            <div id="tabsContainer" class="nb-tabs-container"></div>
+            <div id="pageArea" class="nb-page-area">
+              <div class="nb-page-inner">
+                <svg id="patternSvg" class="nb-page-pattern"></svg>
+                <p id="pageInfo" class="nb-page-info">Page 1 of 6</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  
+  <script>
+    // State
+    let state = {
+      orientation: 'vertical',
+      tabCount: 6,
+      tabLabels: Array(12).fill(''),
+      tabFont: 'Arial',
+      fontBold: false,
+      fontItalic: false,
+      customFontName: null,
+      customFontLoaded: false,
+      colorPreset: 0,
+      customColors: ['#E74C3C', '#E67E22', '#F1C40F', '#9B59B6'],
+      backgroundColor: '#2C3E50',
+      pageColor: '#FFFEF5',
+      patternType: 'dot',
+      patternColor: '#D4D4D4',
+      marginColor: '#E57373',
+      patternOpacity: 0.5,
+      activePreviewTab: 0,
+      // Cover page settings
+      coverDesign: 'basic',
+      basicCoverColor: '#E8C4C4',  // Pink color for basic cover
+      coverImageData: null,  // Base64 image data
+      coverImageType: null,  // 'image' or 'pdf'
+      coverImageOrientation: null,  // 'vertical' or 'horizontal'
+      coverImagePositionX: 50,  // Percentage (0-100), 50 = centered
+      coverImagePositionY: 50   // Percentage (0-100), 50 = centered
+    };
+    
+    const colorPresets = [
+      { name: 'Classic Warm', colors: ['#E74C3C', '#E67E22', '#F1C40F', '#9B59B6'] },
+      { name: 'Ocean Breeze', colors: ['#3498DB', '#1ABC9C', '#9B59B6', '#E74C3C'] },
+      { name: 'Forest', colors: ['#27AE60', '#16A085', '#2C3E50', '#8E44AD'] },
+      { name: 'Sunset', colors: ['#FF6B6B', '#FFE66D', '#4ECDC4', '#A855F7'] },
+      { name: 'Pastel Dream', colors: ['#FFB3BA', '#BAFFC9', '#BAE1FF', '#E9D5FF'] },
+      { name: 'Midnight', colors: ['#2C3E50', '#34495E', '#7F8C8D', '#1ABC9C'] },
+      { name: 'Berry', colors: ['#8E44AD', '#E91E63', '#FF5722', '#3498DB'] },
+      { name: 'Earth Tones', colors: ['#A0522D', '#D2691E', '#DEB887', '#8B4513'] },
+    ];
+    
+    // DOM Elements
+    const elements = {
+      orientation: document.getElementById('orientation'),
+      tabCount: document.getElementById('tabCount'),
+      tabFont: document.getElementById('tabFont'),
+      fontBold: document.getElementById('fontBold'),
+      fontItalic: document.getElementById('fontItalic'),
+      customFontUpload: document.getElementById('customFontUpload'),
+      fontFileName: document.getElementById('fontFileName'),
+      tabLabelsContainer: document.getElementById('tabLabelsContainer'),
+      presetGrid: document.getElementById('presetGrid'),
+      color1: document.getElementById('color1'),
+      color2: document.getElementById('color2'),
+      color3: document.getElementById('color3'),
+      color4: document.getElementById('color4'),
+      color1Hex: document.getElementById('color1Hex'),
+      color2Hex: document.getElementById('color2Hex'),
+      color3Hex: document.getElementById('color3Hex'),
+      color4Hex: document.getElementById('color4Hex'),
+      backgroundColor: document.getElementById('backgroundColor'),
+      backgroundColorText: document.getElementById('backgroundColorText'),
+      pageColor: document.getElementById('pageColor'),
+      pageColorText: document.getElementById('pageColorText'),
+      patternType: document.getElementById('patternType'),
+      patternColor: document.getElementById('patternColor'),
+      patternColorText: document.getElementById('patternColorText'),
+      marginColor: document.getElementById('marginColor'),
+      marginColorText: document.getElementById('marginColorText'),
+      marginColorContainer: document.getElementById('marginColorContainer'),
+      patternOpacity: document.getElementById('patternOpacity'),
+      opacityValue: document.getElementById('opacityValue'),
+      coverDesign: document.getElementById('coverDesign'),
+      coverBasicContainer: document.getElementById('coverBasicContainer'),
+      basicCoverColor: document.getElementById('basicCoverColor'),
+      basicCoverColorText: document.getElementById('basicCoverColorText'),
+      coverUploadContainer: document.getElementById('coverUploadContainer'),
+      coverImageUpload: document.getElementById('coverImageUpload'),
+      coverFileName: document.getElementById('coverFileName'),
+      coverPreviewWindow: document.getElementById('coverPreviewWindow'),
+      coverPreviewContent: document.getElementById('coverPreviewContent'),
+      exportBtn: document.getElementById('exportBtn'),
+      exportBtnText: document.getElementById('exportBtnText'),
+      exportSpinner: document.getElementById('exportSpinner'),
+      progressContainer: document.getElementById('progressContainer'),
+      progressBar: document.getElementById('progressBar'),
+      progressStatus: document.getElementById('progressStatus'),
+      progressPercent: document.getElementById('progressPercent'),
+      notebookPreview: document.getElementById('notebookPreview'),
+      tabsContainer: document.getElementById('tabsContainer'),
+      pageArea: document.getElementById('pageArea'),
+      patternSvg: document.getElementById('patternSvg'),
+      pageInfo: document.getElementById('pageInfo')
+    };
+    
+    // Helper functions
+    function getTabColor(index) {
+      return state.customColors[index % 4];
+    }
+    
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16)
+      } : { r: 0, g: 0, b: 0 };
+    }
+    
+    // Check if font is a built-in jsPDF font (none of the new fonts are built-in)
+    function isBuiltInFont(font) {
+      // jsPDF only has helvetica, times, courier built-in
+      // All our new web-safe fonts will use canvas rendering for PDF
+      return false;
+    }
+    
+    // Get CSS font family for display
+    function getFontFamily(font) {
+      // Handle custom uploaded font
+      if (font === 'CustomFont' && state.customFontName) {
+        return `'${state.customFontName}', sans-serif`;
+      }
+      
+      const fontMap = {
+        'Arial': 'Arial, sans-serif',
+        'Arial Black': "'Arial Black', sans-serif",
+        'Bookman': "'Bookman Old Style', Bookman, serif",
+        'Comic Sans MS': "'Comic Sans MS', cursive",
+        'Courier New': "'Courier New', Courier, monospace",
+        'Garamond': 'Garamond, serif',
+        'Georgia': 'Georgia, serif',
+        'Impact': 'Impact, sans-serif',
+        'Palatino': "'Palatino Linotype', Palatino, serif",
+        'Times New Roman': "'Times New Roman', Times, serif",
+        'Trebuchet MS': "'Trebuchet MS', sans-serif",
+        'Verdana': 'Verdana, sans-serif'
+      };
+      return fontMap[font] || 'Arial, sans-serif';
+    }
+    
+    // Initialize presets
+    function initPresets() {
+      elements.presetGrid.innerHTML = colorPresets.map((preset, index) => `
+        <div class="nb-preset-card ${state.colorPreset === index ? 'active' : ''}" data-index="${index}">
+          <div class="nb-preset-colors">
+            ${preset.colors.map(color => `<div class="nb-preset-color" style="background-color: ${color} !important;"></div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      
+      document.querySelectorAll('.nb-preset-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const index = parseInt(card.dataset.index);
+          state.colorPreset = index;
+          state.customColors = [...colorPresets[index].colors];
+          elements.color1.value = state.customColors[0];
+          elements.color2.value = state.customColors[1];
+          elements.color3.value = state.customColors[2];
+          elements.color4.value = state.customColors[3];
+          elements.color1Hex.value = state.customColors[0].toUpperCase();
+          elements.color2Hex.value = state.customColors[1].toUpperCase();
+          elements.color3Hex.value = state.customColors[2].toUpperCase();
+          elements.color4Hex.value = state.customColors[3].toUpperCase();
+          initPresets();
+          updatePreview();
+        });
+      });
+    }
+    
+    // Initialize tab labels
+    function initTabLabels() {
+      // Get CSS font family for the selected font
+      const fontFamily = getFontFamily(state.tabFont);
+      
+      elements.tabLabelsContainer.innerHTML = Array(state.tabCount).fill(0).map((_, i) => `
+        <div class="nb-tab-label-item">
+          <label>Tab ${i + 1}</label>
+          <input type="text" class="nb-input nb-tab-label-input" data-index="${i}" 
+                 value="${state.tabLabels[i]}" maxlength="12" placeholder="Tab ${i + 1}"
+                 style="font-family: ${fontFamily} !important;">
+        </div>
+      `).join('');
+      
+      document.querySelectorAll('.nb-tab-label-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const index = parseInt(e.target.dataset.index);
+          state.tabLabels[index] = e.target.value.substring(0, 12);
+          updatePreview();
+        });
+      });
+    }
+    
+    // Update preview
+    function updatePreview() {
+      // Update orientation
+      elements.notebookPreview.className = `nb-notebook-preview ${state.orientation}`;
+      elements.notebookPreview.style.setProperty('background-color', state.backgroundColor, 'important');
+      
+      // Update tabs - calculate uniform font size based on longest label
+      const availableHeight = state.orientation === 'vertical' ? 420 : 300;
+      const tabHeight = Math.floor(availableHeight / state.tabCount);
+      
+      // Find the longest label among all tabs
+      let longestLabelLength = 1;
+      for (let i = 0; i < state.tabCount; i++) {
+        const label = state.tabLabels[i] || '';
+        if (label.length > longestLabelLength) {
+          longestLabelLength = label.length;
+        }
+      }
+      
+      // Calculate font size based on longest label - all tabs use this same size
+      // Ensure text fits within the tab height
+      const maxFontSize = Math.min(13, tabHeight * 0.35);
+      const uniformFontSize = Math.max(5, Math.min(maxFontSize, (tabHeight - 6) / longestLabelLength * 1.2));
+      
+      // Get CSS font family and styles
+      const fontFamily = getFontFamily(state.tabFont);
+      const fontWeight = state.fontBold ? 'bold' : 'normal';
+      const fontStyle = state.fontItalic ? 'italic' : 'normal';
+      
+      elements.tabsContainer.innerHTML = Array(state.tabCount).fill(0).map((_, i) => {
+        const label = state.tabLabels[i] || '';
+        
+        return `
+          <div class="nb-tab-item ${state.activePreviewTab === i ? 'active' : ''}" 
+               data-index="${i}"
+               style="height: ${tabHeight}px !important; background-color: ${getTabColor(i)} !important;">
+            ${label ? `<span class="nb-tab-label" style="font-family: ${fontFamily} !important; font-size: ${uniformFontSize}px !important; font-weight: ${fontWeight} !important; font-style: ${fontStyle} !important; max-height: ${tabHeight - 6}px !important; line-height: 1 !important;">${label}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+      
+      document.querySelectorAll('.nb-tab-item').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activePreviewTab = parseInt(tab.dataset.index);
+          updatePreview();
+        });
+      });
+      
+      // Update page
+      elements.pageArea.style.setProperty('background-color', state.pageColor, 'important');
+      elements.pageInfo.textContent = `Page ${state.activePreviewTab + 1} of ${state.tabCount}`;
+      elements.pageInfo.style.setProperty('font-family', fontFamily, 'important');
+      
+      // Update pattern
+      updatePattern();
+      
+      // Update cover preview
+      updateCoverPreview();
+    }
+    
+    function updatePattern() {
+      let patternHtml = '';
+      const color = state.patternColor;
+      const marginColor = state.marginColor;
+      
+      // Show/hide margin color option
+      if (elements.marginColorContainer) {
+        elements.marginColorContainer.style.display = state.patternType === 'margin' ? 'block' : 'none';
+      }
+      
+      switch (state.patternType) {
+        case 'square':
+          // Smaller grid (18px), centered
+          patternHtml = `
+            <defs>
+              <pattern id="squareGrid" width="18" height="18" patternUnits="userSpaceOnUse" x="9" y="9">
+                <rect width="18" height="18" fill="none" stroke="${color}" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="100%" height="100%" fill="url(#squareGrid)"/>
+          `;
+          break;
+        case 'dot':
+          // Smaller dots (r=1.23, 18% smaller), centered grid
+          patternHtml = `
+            <defs>
+              <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10">
+                <circle cx="10" cy="10" r="1.23" fill="${color}"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="100%" height="100%" fill="url(#dotGrid)"/>
+          `;
+          break;
+        case 'ruled':
+          patternHtml = `
+            <defs>
+              <pattern id="ruled" width="100" height="24" patternUnits="userSpaceOnUse" y="12">
+                <line x1="0" y1="24" x2="100" y2="24" stroke="${color}" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="100%" height="100%" fill="url(#ruled)"/>
+          `;
+          break;
+        case 'margin':
+          // Margin ruled: horizontal lines with vertical margin line on left
+          patternHtml = `
+            <defs>
+              <pattern id="marginRuled" width="100" height="24" patternUnits="userSpaceOnUse" y="12">
+                <line x1="0" y1="24" x2="100" y2="24" stroke="${color}" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="100%" height="100%" fill="url(#marginRuled)"/>
+            <line x1="12%" y1="0" x2="12%" y2="100%" stroke="${marginColor}" stroke-width="1.5"/>
+          `;
+          break;
+        case 'cornell':
+          patternHtml = `
+            <line x1="30%" y1="0" x2="30%" y2="75%" stroke="${color}" stroke-width="2"/>
+            <line x1="0" y1="75%" x2="100%" y2="75%" stroke="${color}" stroke-width="2"/>
+          `;
+          break;
+      }
+      
+      elements.patternSvg.innerHTML = patternHtml;
+      elements.patternSvg.style.setProperty('opacity', state.patternType === 'none' ? '0' : state.patternOpacity.toString(), 'important');
+    }
+    
+    // Generate basic cover as SVG data URL
+    function generateBasicCoverSVG() {
+      const isVertical = state.orientation === 'vertical';
+      const width = isVertical ? 595 : 842;
+      const height = isVertical ? 842 : 595;
+      const color = state.basicCoverColor;
+      
+      // Calculate darker border color (darken by 15%)
+      const rgb = hexToRgb(color);
+      const darkerR = Math.max(0, Math.floor(rgb.r * 0.85));
+      const darkerG = Math.max(0, Math.floor(rgb.g * 0.85));
+      const darkerB = Math.max(0, Math.floor(rgb.b * 0.85));
+      const borderColor = `rgb(${darkerR},${darkerG},${darkerB})`;
+      
+      // Box dimensions - positioned in upper portion
+      const boxMargin = width * 0.12;
+      const boxWidth = width - (boxMargin * 2);
+      const boxHeight = isVertical ? height * 0.22 : height * 0.35;
+      const boxY = height * 0.1;
+      const borderRadius = 12;
+      const borderWidth = 8;
+      
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+          <rect width="${width}" height="${height}" fill="${color}"/>
+          <rect x="${boxMargin}" y="${boxY}" width="${boxWidth}" height="${boxHeight}" rx="${borderRadius}" ry="${borderRadius}" fill="${borderColor}"/>
+          <rect x="${boxMargin + borderWidth}" y="${boxY + borderWidth}" width="${boxWidth - borderWidth * 2}" height="${boxHeight - borderWidth * 2}" rx="${borderRadius - 2}" ry="${borderRadius - 2}" fill="white"/>
+        </svg>
+      `;
+      
+      return 'data:image/svg+xml;base64,' + btoa(svg);
+    }
+    
+    // Update cover preview in live preview
+    function updateCoverPreview() {
+      // Update orientation class
+      if (state.orientation === 'horizontal') {
+        elements.coverPreviewWindow.classList.add('horizontal');
+      } else {
+        elements.coverPreviewWindow.classList.remove('horizontal');
+      }
+      
+      // Hide cover preview if "none" selected
+      if (state.coverDesign === 'none') {
+        elements.coverPreviewWindow.style.display = 'none';
+        document.querySelector('.nb-previews-container .nb-preview-label').style.display = 'none';
+        return;
+      } else {
+        elements.coverPreviewWindow.style.display = 'block';
+        document.querySelector('.nb-previews-container .nb-preview-label').style.display = 'block';
+      }
+      
+      if (state.coverDesign === 'custom' && state.coverImageData) {
+        elements.coverPreviewContent.style.setProperty('background-image', `url(${state.coverImageData})`, 'important');
+        elements.coverPreviewContent.style.setProperty('background-color', 'transparent', 'important');
+        elements.coverPreviewContent.style.setProperty('background-position', `${state.coverImagePositionX}% ${state.coverImagePositionY}%`, 'important');
+        elements.coverPreviewContent.classList.add('draggable');
+      } else if (state.coverDesign === 'basic') {
+        const svgUrl = generateBasicCoverSVG();
+        elements.coverPreviewContent.style.setProperty('background-image', `url("${svgUrl}")`, 'important');
+        elements.coverPreviewContent.style.setProperty('background-color', 'transparent', 'important');
+        elements.coverPreviewContent.style.setProperty('background-position', 'center', 'important');
+        elements.coverPreviewContent.classList.remove('draggable');
+      } else {
+        // bgcolor option
+        elements.coverPreviewContent.style.setProperty('background-image', 'none', 'important');
+        elements.coverPreviewContent.style.setProperty('background-color', state.backgroundColor, 'important');
+        elements.coverPreviewContent.style.setProperty('background-position', 'center', 'important');
+        elements.coverPreviewContent.classList.remove('draggable');
+      }
+    }
+    
+    // Update cover options visibility based on selection
+    function updateCoverOptions() {
+      elements.coverUploadContainer.style.display = state.coverDesign === 'custom' ? 'block' : 'none';
+      elements.coverBasicContainer.style.display = state.coverDesign === 'basic' ? 'block' : 'none';
+      updateCoverPreview();
+    }
+    
+    // Handle cover image upload
+    async function handleCoverUpload(file) {
+      if (!file) return;
+      
+      const isPDF = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      
+      if (isPDF) {
+        // Handle PDF upload - convert first page to image
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            const pdfjsLib = window['pdfjs-dist/build/pdf'];
+            if (!pdfjsLib) {
+              // Load PDF.js if not already loaded
+              await loadPDFJS();
+            }
+            
+            const typedArray = new Uint8Array(e.target.result);
+            const pdf = await pdfjsLib.getDocument(typedArray).promise;
+            const page = await pdf.getPage(1);
+            
+            const scale = 2; // High resolution
+            const viewport = page.getViewport({ scale });
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            
+            state.coverImageData = canvas.toDataURL('image/png');
+            state.coverImageType = 'image';
+            state.coverImageOrientation = viewport.width > viewport.height ? 'horizontal' : 'vertical';
+            // Reset position to center when new image uploaded
+            state.coverImagePositionX = 50;
+            state.coverImagePositionY = 50;
+            
+            elements.coverFileName.textContent = file.name;
+            elements.coverFileName.parentElement.classList.add('has-file');
+            updateCoverPreview();
+          } catch (err) {
+            console.error('PDF processing error:', err);
+            alert('Error processing PDF. Please try a different file.');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        // Handle image upload
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            state.coverImageData = e.target.result;
+            state.coverImageType = 'image';
+            state.coverImageOrientation = img.width > img.height ? 'horizontal' : 'vertical';
+            // Reset position to center when new image uploaded
+            state.coverImagePositionX = 50;
+            state.coverImagePositionY = 50;
+            
+            elements.coverFileName.textContent = file.name;
+            elements.coverFileName.parentElement.classList.add('has-file');
+            updateCoverPreview();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    // Load PDF.js library dynamically
+    async function loadPDFJS() {
+      return new Promise((resolve, reject) => {
+        if (window['pdfjs-dist/build/pdf']) {
+          resolve();
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        script.onload = () => {
+          window['pdfjs-dist/build/pdf'].GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          resolve();
+        };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    
+    // Sync color inputs
+    function syncColorInputs(colorInput, textInput, stateKey) {
+      colorInput.addEventListener('input', (e) => {
+        state[stateKey] = e.target.value;
+        textInput.value = e.target.value;
+        updatePreview();
+      });
+      textInput.addEventListener('input', (e) => {
+        if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+          state[stateKey] = e.target.value;
+          colorInput.value = e.target.value;
+          updatePreview();
+        }
+      });
+    }
+    
+    // PDF Generation
+    async function generatePDF(onProgress) {
+      onProgress(5, 'Initializing...');
+      
+      const { jsPDF } = window.jspdf;
+      const isVertical = state.orientation === 'vertical';
+      const pageWidth = isVertical ? 595 : 842;
+      const pageHeight = isVertical ? 842 : 595;
+      
+      const doc = new jsPDF({
+        orientation: isVertical ? 'portrait' : 'landscape',
+        unit: 'pt',
+        format: 'a4',
+        compress: true
+      });
+      
+      onProgress(10, 'Setting up fonts...');
+      
+      // Check if using a built-in font or custom font
+      const useBuiltInFont = isBuiltInFont(state.tabFont);
+      
+      // Set default font for built-in fonts
+      if (useBuiltInFont) {
+        doc.setFont(state.tabFont, 'normal');
+      } else {
+        doc.setFont('helvetica', 'normal');
+      }
+      
+      const tabWidth = isVertical ? 35 : 30;
+      const tabHeight = isVertical ? (pageHeight - 100) / 12 : (pageHeight - 80) / 12;
+      const pageMargin = 20;
+      const spiralWidth = 30;
+      const cornerRadius = 8;
+      
+      // Calculate uniform font size based on longest label
+      function calculateUniformFontSize(maxHeight, maxWidth) {
+        let longestLabelLength = 1;
+        for (let i = 0; i < state.tabCount; i++) {
+          const label = state.tabLabels[i] || '';
+          if (label.length > longestLabelLength) {
+            longestLabelLength = label.length;
+          }
+        }
+        // Calculate font size to fit the longest label with padding
+        // maxHeight is the tab height, add extra padding to keep text away from edges
+        const maxFontByHeight = (maxHeight - 12) / longestLabelLength * 1.5;
+        // maxWidth is the visible tab width - keep text away from horizontal edges too
+        const maxFontByWidth = maxWidth * 0.7;
+        
+        // Smart adaptation: reduce max font size based on tab count
+        // Base max is 11pt, reduce for higher tab counts
+        let maxFontSize = 11;
+        if (state.tabCount === 12) {
+          maxFontSize = 9; // Reduce by 2 points for 12 tabs
+        } else if (state.tabCount >= 10) {
+          maxFontSize = 10; // Reduce by 1 point for 10-11 tabs
+        }
+        
+        // Cap font size to ensure it fits comfortably
+        return Math.max(5, Math.min(maxFontSize, maxFontByHeight, maxFontByWidth));
+      }
+      
+      // Render text as image using canvas (for custom fonts)
+      // Creates a vertical text image that reads from top to bottom
+      async function renderTextAsImage(text, fontSize, tabWidth, tabHeight) {
+        return new Promise((resolve) => {
+          const scale = 4; // High resolution for crisp text
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          
+          // Canvas is the size of the tab area where text will go
+          // Width = narrow dimension (tab width), Height = tall dimension (tab height)
+          canvas.width = tabWidth * scale;
+          canvas.height = tabHeight * scale;
+          
+          // Clear with transparency
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          // Set up text rendering with bold/italic support
+          const fontFamily = getFontFamily(state.tabFont);
+          const fontWeight = state.fontBold ? 'bold' : 'normal';
+          const fontStyle = state.fontItalic ? 'italic' : 'normal';
+          ctx.font = `${fontStyle} ${fontWeight} ${fontSize * scale}px ${fontFamily}`;
+          ctx.fillStyle = 'white';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          
+          // No text shadow
+          
+          // Move to center, rotate +90 degrees (text reads top to bottom)
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(Math.PI / 2);
+          
+          // Draw text (after rotation, text flows along the height)
+          ctx.fillText(text, 0, 0);
+          
+          resolve(canvas.toDataURL('image/png'));
+        });
+      }
+      
+      // Pre-render all tab labels as images if using custom font
+      const tabLabelImages = {};
+      
+      function drawPattern(x, y, width, height, type, color) {
+        const rgb = hexToRgb(color);
+        doc.setDrawColor(rgb.r, rgb.g, rgb.b);
+        doc.setLineWidth(0.5);
+        
+        // Grid spacing
+        const gridSize = 18; // Slightly smaller grid
+        const dotSpacing = 20;
+        const lineSpacing = 24;
+        
+        switch (type) {
+          case 'square':
+            // Center the grid
+            const sqOffsetX = ((width % gridSize) / 2);
+            const sqOffsetY = ((height % gridSize) / 2);
+            for (let px = x + sqOffsetX; px < x + width - gridSize/2; px += gridSize) {
+              for (let py = y + sqOffsetY; py < y + height - gridSize/2; py += gridSize) {
+                doc.rect(px, py, gridSize, gridSize);
+              }
+            }
+            break;
+          case 'dot':
+            // Centered dots with 18% smaller radius (1.5 * 0.82 = 1.23)
+            doc.setFillColor(rgb.r, rgb.g, rgb.b);
+            const dotOffsetX = ((width % dotSpacing) / 2) + dotSpacing / 2;
+            const dotOffsetY = ((height % dotSpacing) / 2) + dotSpacing / 2;
+            for (let px = x + dotOffsetX; px < x + width; px += dotSpacing) {
+              for (let py = y + dotOffsetY; py < y + height; py += dotSpacing) {
+                doc.circle(px, py, 1.23, 'F');
+              }
+            }
+            break;
+          case 'ruled':
+            // Center ruled lines
+            const ruledOffsetY = ((height % lineSpacing) / 2);
+            for (let py = y + ruledOffsetY + lineSpacing; py < y + height; py += lineSpacing) {
+              doc.line(x, py, x + width, py);
+            }
+            break;
+          case 'margin':
+            // Margin ruled: horizontal lines with vertical margin line
+            const marginRgb = hexToRgb(state.marginColor);
+            const marginOffsetY = ((height % lineSpacing) / 2);
+            // Draw horizontal lines
+            for (let py = y + marginOffsetY + lineSpacing; py < y + height; py += lineSpacing) {
+              doc.line(x, py, x + width, py);
+            }
+            // Draw vertical margin line (about 12% from left)
+            doc.setDrawColor(marginRgb.r, marginRgb.g, marginRgb.b);
+            doc.setLineWidth(1);
+            const marginX = x + (width * 0.12);
+            doc.line(marginX, y, marginX, y + height);
+            break;
+          case 'cornell':
+            doc.setLineWidth(1);
+            doc.line(x + width * 0.3, y, x + width * 0.3, y + height * 0.75);
+            doc.line(x, y + height * 0.75, x + width, y + height * 0.75);
+            break;
+        }
+      }
+      
+      function drawPage(pageIndex, hasCoverPage) {
+        const bgRgb = hexToRgb(state.backgroundColor);
+        doc.setFillColor(bgRgb.r, bgRgb.g, bgRgb.b);
+        doc.rect(0, 0, pageWidth, pageHeight, 'F');
+        
+        // Calculate dimensions - page extends beyond left edge and overlaps tabs
+        const pageMarginLeft = -20; // Negative to extend beyond left edge
+        const pageMarginTop = 15;
+        const pageMarginBottom = 15;
+        // For horizontal orientation, reduce right edge margin to grow page right
+        const rightEdgeMargin = isVertical ? 12 : 8;
+        const tabTotalWidth = 50; // Total tab width
+        // For horizontal orientation, reduce visible tab width (page covers more of tabs)
+        const tabVisibleWidth = isVertical ? 28 : 24;
+        const actualTabHeight = (pageHeight - pageMarginTop - pageMarginBottom) / state.tabCount;
+        
+        // Calculate uniform font size for all tabs
+        const uniformFontSize = calculateUniformFontSize(actualTabHeight - 2, tabVisibleWidth);
+        
+        // FIXED X position for ALL text - this is the vertical line all text will align to
+        // Position it in the center of the visible tab area, shifted slightly left
+        // For horizontal orientation, shift text more to the right
+        const textShift = isVertical ? 7 : 5;
+        const fixedTextX = pageWidth - rightEdgeMargin - (tabVisibleWidth / 2) - textShift;
+        
+        // Page number offset depends on whether cover page exists
+        const pageOffset = hasCoverPage ? 2 : 1;
+        
+        // Draw tabs FIRST (behind the page) - nudged left to show background on right
+        for (let i = state.tabCount - 1; i >= 0; i--) {
+          const tabColor = hexToRgb(getTabColor(i));
+          const tabY = pageMarginTop + (i * actualTabHeight);
+          const tabX = pageWidth - tabTotalWidth - rightEdgeMargin;
+          const tabW = tabTotalWidth;
+          const tabH = actualTabHeight - 2;
+          const isCurrentTab = (i === pageIndex);
+          
+          // Tab shadow - soft blur for current tab, slight down+right offset
+          if (isCurrentTab) {
+            // Soft multi-layer drop shadow for active tab (more layers, lower opacity, slight offset)
+            doc.setFillColor(0, 0, 0);
+            doc.setGState(new doc.GState({ opacity: 0.08 }));
+            doc.roundedRect(tabX + 5, tabY + 5, tabW + 2, tabH + 2, 8, 8, 'F');
+            doc.setGState(new doc.GState({ opacity: 0.12 }));
+            doc.roundedRect(tabX + 4, tabY + 4, tabW + 1, tabH + 1, 7, 7, 'F');
+            doc.setGState(new doc.GState({ opacity: 0.15 }));
+            doc.roundedRect(tabX + 3, tabY + 3, tabW, tabH, 6, 6, 'F');
+            doc.setGState(new doc.GState({ opacity: 0.2 }));
+            doc.roundedRect(tabX + 2, tabY + 2, tabW, tabH, 6, 6, 'F');
+            doc.setGState(new doc.GState({ opacity: 1 }));
+          } else {
+            doc.setFillColor(tabColor.r * 0.6, tabColor.g * 0.6, tabColor.b * 0.6);
+            doc.roundedRect(tabX + 2, tabY + 2, tabW, tabH, 6, 6, 'F');
+          }
+          
+          // Tab - brighter for current tab
+          if (isCurrentTab) {
+            // Slightly brighter color for active tab
+            const brightenFactor = 1.15;
+            doc.setFillColor(
+              Math.min(255, tabColor.r * brightenFactor), 
+              Math.min(255, tabColor.g * brightenFactor), 
+              Math.min(255, tabColor.b * brightenFactor)
+            );
+          } else {
+            doc.setFillColor(tabColor.r, tabColor.g, tabColor.b);
+          }
+          doc.roundedRect(tabX, tabY, tabW, tabH, 6, 6, 'F');
+          
+          // Label - ALL tabs use the exact same X position for perfect vertical alignment
+          if (state.tabLabels[i]) {
+            if (useBuiltInFont) {
+              // Use native text rendering for built-in fonts
+              doc.setFont(state.tabFont, 'normal');
+              doc.setFontSize(uniformFontSize);
+              doc.setTextColor(255, 255, 255);
+              
+              // Get the text width (which becomes height after -90 rotation)
+              var textWidth = doc.getTextWidth(state.tabLabels[i]);
+              
+              // Calculate the center Y position of this tab
+              var tabCenterY = tabY + (tabH / 2);
+              
+              // When rotating -90 degrees, text is drawn from its anchor point going upward
+              // To center the text within the tab, we need to start at center and offset DOWN by half text width
+              var textY = tabCenterY - (textWidth / 2);
+              
+              doc.text(state.tabLabels[i], fixedTextX, textY, {
+                angle: -90
+              });
+            } else if (tabLabelImages[i]) {
+              // Use pre-rendered image for custom fonts
+              // Image is already rotated, just place it centered in the tab
+              try {
+                const imgWidth = tabVisibleWidth - 6;
+                const imgHeight = tabH - 10;
+                // For horizontal orientation, shift image more to the right
+                const imgShift = isVertical ? 1 : 3;
+                const imgX = pageWidth - rightEdgeMargin - tabVisibleWidth - imgShift;
+                const imgY = tabY + 5;
+                doc.addImage(tabLabelImages[i], 'PNG', imgX, imgY, imgWidth, imgHeight);
+              } catch (err) {
+                console.error('Error adding label image:', err);
+              }
+            }
+          }
+          
+          // Page numbers offset depends on cover page
+          doc.link(tabX, tabY, tabW, tabH, { pageNumber: i + pageOffset });
+        }
+        
+        // Draw main page (overlapping tabs, extending beyond left edge)
+        const pageRgb = hexToRgb(state.pageColor);
+        const pageX = pageMarginLeft;
+        const pageY = pageMarginTop;
+        const pageW = pageWidth - pageMarginLeft - tabVisibleWidth - rightEdgeMargin - 5;
+        const pageH = pageHeight - pageMarginTop - pageMarginBottom;
+        
+        // Page shadow
+        doc.setFillColor(0, 0, 0);
+        doc.setGState(new doc.GState({ opacity: 0.1 }));
+        doc.roundedRect(pageX + 3, pageY + 3, pageW, pageH, cornerRadius, cornerRadius, 'F');
+        doc.setGState(new doc.GState({ opacity: 1 }));
+        
+        // Page background - only round right corners since left is cropped
+        doc.setFillColor(pageRgb.r, pageRgb.g, pageRgb.b);
+        doc.roundedRect(pageX, pageY, pageW, pageH, cornerRadius, cornerRadius, 'F');
+        
+        // Draw pattern on page with opacity
+        if (state.patternType !== 'none') {
+          doc.setGState(new doc.GState({ opacity: state.patternOpacity }));
+          drawPattern(pageX + 30, pageY + 15, pageW - 45, pageH - 30, state.patternType, state.patternColor);
+          doc.setGState(new doc.GState({ opacity: 1 }));
+        }
+      }
+      
+      // Pre-render tab labels as images for custom fonts
+      onProgress(12, 'Rendering text labels...');
+      const pageMarginTop = 15;
+      const pageMarginBottom = 15;
+      const actualTabHeight = (pageHeight - pageMarginTop - pageMarginBottom) / state.tabCount;
+      const tabVisibleWidth = 28;
+      const uniformFontSize = calculateUniformFontSize(actualTabHeight - 2, tabVisibleWidth);
+      
+      // Only pre-render if using custom font (not built-in)
+      if (!useBuiltInFont) {
+        onProgress(13, 'Rendering custom font labels...');
+        for (let i = 0; i < state.tabCount; i++) {
+          if (state.tabLabels[i]) {
+            const imgData = await renderTextAsImage(
+              state.tabLabels[i],
+              uniformFontSize * 1.2, // Reduced size to prevent cropping
+              tabVisibleWidth - 6,
+              actualTabHeight - 10
+            );
+            tabLabelImages[i] = imgData;
+          }
+        }
+      }
+      
+      // Draw cover page function
+      async function drawCoverPage() {
+        const bgRgb = hexToRgb(state.backgroundColor);
+        doc.setFillColor(bgRgb.r, bgRgb.g, bgRgb.b);
+        doc.rect(0, 0, pageWidth, pageHeight, 'F');
+        
+        const centerX = pageWidth / 2;
+        const centerY = pageHeight / 2;
+        
+        // Draw basic cover design
+        if (state.coverDesign === 'basic') {
+          const color = hexToRgb(state.basicCoverColor);
+          
+          // Fill background with cover color
+          doc.setFillColor(color.r, color.g, color.b);
+          doc.rect(0, 0, pageWidth, pageHeight, 'F');
+          
+          // Calculate darker border color (darken by 15%)
+          const darkerR = Math.max(0, Math.floor(color.r * 0.85));
+          const darkerG = Math.max(0, Math.floor(color.g * 0.85));
+          const darkerB = Math.max(0, Math.floor(color.b * 0.85));
+          
+          // Box dimensions - positioned in upper portion
+          const boxMargin = pageWidth * 0.12;
+          const boxWidth = pageWidth - (boxMargin * 2);
+          const boxHeight = isVertical ? pageHeight * 0.22 : pageHeight * 0.35;
+          const boxY = pageHeight * 0.1;
+          const borderRadius = 12;
+          const borderWidth = 8;
+          
+          // Draw border (darker color)
+          doc.setFillColor(darkerR, darkerG, darkerB);
+          doc.roundedRect(boxMargin, boxY, boxWidth, boxHeight, borderRadius, borderRadius, 'F');
+          
+          // Draw white inner box
+          doc.setFillColor(255, 255, 255);
+          doc.roundedRect(
+            boxMargin + borderWidth, 
+            boxY + borderWidth, 
+            boxWidth - borderWidth * 2, 
+            boxHeight - borderWidth * 2, 
+            borderRadius - 2, 
+            borderRadius - 2, 
+            'F'
+          );
+        }
+        // If custom cover image is uploaded
+        else if (state.coverDesign === 'custom' && state.coverImageData) {
+          try {
+            // Load image to get dimensions
+            const img = new Image();
+            img.src = state.coverImageData;
+            
+            // Wait for image to load
+            await new Promise((resolve) => {
+              if (img.complete) resolve();
+              else img.onload = resolve;
+            });
+            
+            // Check if image needs rotation
+            const imgIsHorizontal = state.coverImageOrientation === 'horizontal';
+            const notebookIsHorizontal = !isVertical;
+            const needsRotation = imgIsHorizontal !== notebookIsHorizontal;
+            
+            // Create canvas for cropping based on position
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = pageWidth * 2;  // Higher resolution
+            canvas.height = pageHeight * 2;
+            
+            let imgW = img.width;
+            let imgH = img.height;
+            
+            if (needsRotation) {
+              // Swap dimensions for rotation
+              [imgW, imgH] = [imgH, imgW];
+            }
+            
+            // Calculate scaled dimensions to cover the page (cover mode)
+            const pageRatio = pageWidth / pageHeight;
+            const imgRatio = imgW / imgH;
+            
+            let drawW, drawH;
+            if (imgRatio > pageRatio) {
+              // Image is wider - fit height, crop width
+              drawH = canvas.height;
+              drawW = drawH * imgRatio;
+            } else {
+              // Image is taller - fit width, crop height
+              drawW = canvas.width;
+              drawH = drawW / imgRatio;
+            }
+            
+            // Calculate position offset based on user's drag position
+            const maxOffsetX = drawW - canvas.width;
+            const maxOffsetY = drawH - canvas.height;
+            const offsetX = -(state.coverImagePositionX / 100) * maxOffsetX;
+            const offsetY = -(state.coverImagePositionY / 100) * maxOffsetY;
+            
+            if (needsRotation) {
+              ctx.translate(canvas.width / 2, canvas.height / 2);
+              ctx.rotate(Math.PI / 2);
+              // After rotation, swap draw dimensions
+              ctx.drawImage(img, offsetY - drawH / 2, offsetX - drawW / 2, drawH, drawW);
+            } else {
+              ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+            }
+            
+            const croppedData = canvas.toDataURL('image/jpeg', 0.9);
+            doc.addImage(croppedData, 'JPEG', 0, 0, pageWidth, pageHeight);
+          } catch (err) {
+            console.error('Error adding cover image:', err);
+            // Fallback to background color only
+          }
+        }
+        
+        // Add navigation link to page 2 (right edge, middle) - only if cover page exists
+        const linkSize = 50;
+        doc.link(pageWidth - 30, centerY - linkSize / 2, 30, linkSize, { pageNumber: 2 });
+      }
+      
+      // Check if we need a cover page
+      const hasCoverPage = state.coverDesign !== 'none';
+      
+      if (hasCoverPage) {
+        onProgress(15, 'Generating cover page...');
+        await drawCoverPage();
+      }
+      
+      onProgress(18, 'Generating tab pages...');
+      
+      // Generate tab pages
+      for (let i = 0; i < state.tabCount; i++) {
+        if (hasCoverPage || i > 0) {
+          doc.addPage();
+        }
+        drawPage(i, hasCoverPage);
+        
+        // Add navigation link to cover page (top edge, middle) - only if cover exists
+        if (hasCoverPage) {
+          const linkSize = 50;
+          doc.link(pageWidth / 2 - linkSize / 2, 0, linkSize, 20, { pageNumber: 1 });
+        }
+        
+        const progress = 18 + Math.round((i + 1) / state.tabCount * 70);
+        onProgress(progress, 'Creating page ' + (i + 1) + ' of ' + state.tabCount + '...');
+        await new Promise(function(resolve) { setTimeout(resolve, 50); });
+      }
+      
+      onProgress(90, 'Finalizing PDF...');
+      await new Promise(function(resolve) { setTimeout(resolve, 100); });
+      
+      onProgress(95, 'Compressing...');
+      const blob = doc.output('blob');
+      
+      onProgress(100, 'Complete!');
+      return blob;
+    }
+    
+    async function handleExport() {
+      elements.exportBtn.disabled = true;
+      elements.exportBtnText.textContent = 'Generating PDF...';
+      elements.exportSpinner.style.display = 'block';
+      elements.progressContainer.classList.add('visible');
+      
+      try {
+        const blob = await generatePDF((progress, status) => {
+          elements.progressBar.style.width = `${progress}%`;
+          elements.progressStatus.textContent = status;
+          elements.progressPercent.textContent = `${progress}%`;
+        });
+        
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'custom-notebook.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        await new Promise(resolve => setTimeout(resolve, 500));
+      } catch (error) {
+        console.error('Export failed:', error);
+        alert('Export failed. Please try again.');
+      }
+      
+      elements.exportBtn.disabled = false;
+      elements.exportBtnText.textContent = '📥 Export Interactive PDF';
+      elements.exportSpinner.style.display = 'none';
+      elements.progressContainer.classList.remove('visible');
+      elements.progressBar.style.width = '0%';
+    }
+    
+    // Event listeners
+    elements.orientation.addEventListener('change', (e) => {
+      state.orientation = e.target.value;
+      updatePreview();
+    });
+    
+    elements.tabCount.addEventListener('change', (e) => {
+      state.tabCount = parseInt(e.target.value);
+      state.activePreviewTab = Math.min(state.activePreviewTab, state.tabCount - 1);
+      initTabLabels();
+      updatePreview();
+    });
+    
+    elements.tabFont.addEventListener('change', (e) => {
+      state.tabFont = e.target.value;
+      // If custom font selected but no font uploaded, show alert
+      if (e.target.value === 'CustomFont' && !state.customFontLoaded) {
+        alert('Please upload a custom font file first.');
+        state.tabFont = 'helvetica';
+        elements.tabFont.value = 'helvetica';
+      }
+      initTabLabels();
+      updatePreview();
+    });
+    
+    // Custom font upload handler
+    elements.customFontUpload.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const fontName = file.name.replace(/\.(ttf|otf|woff|woff2)$/i, '').replace(/[^a-zA-Z0-9]/g, '');
+        state.customFontName = fontName;
+        
+        // Read font file as DataURL for FontFace API
+        const reader = new FileReader();
+        reader.onload = async (event) => {
+          try {
+            // Load font using FontFace API
+            const fontFace = new FontFace(fontName, `url(${event.target.result})`);
+            await fontFace.load();
+            document.fonts.add(fontFace);
+            
+            state.customFontLoaded = true;
+            
+            // Update UI
+            elements.fontFileName.textContent = file.name;
+            elements.fontFileName.parentElement.classList.add('has-file');
+            
+            // Auto-select custom font option
+            state.tabFont = 'CustomFont';
+            elements.tabFont.value = 'CustomFont';
+            
+            initTabLabels();
+            updatePreview();
+          } catch (err) {
+            console.error('Font loading error:', err);
+            alert('Error loading font. Please try a different font file.');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    
+    elements.fontBold.addEventListener('change', (e) => {
+      state.fontBold = e.target.checked;
+      updatePreview();
+    });
+    
+    elements.fontItalic.addEventListener('change', (e) => {
+      state.fontItalic = e.target.checked;
+      updatePreview();
+    });
+    
+    elements.color1.addEventListener('input', (e) => {
+      state.customColors[0] = e.target.value;
+      elements.color1Hex.value = e.target.value.toUpperCase();
+      updatePreview();
+    });
+    
+    elements.color2.addEventListener('input', (e) => {
+      state.customColors[1] = e.target.value;
+      elements.color2Hex.value = e.target.value.toUpperCase();
+      updatePreview();
+    });
+    
+    elements.color3.addEventListener('input', (e) => {
+      state.customColors[2] = e.target.value;
+      elements.color3Hex.value = e.target.value.toUpperCase();
+      updatePreview();
+    });
+    
+    elements.color4.addEventListener('input', (e) => {
+      state.customColors[3] = e.target.value;
+      elements.color4Hex.value = e.target.value.toUpperCase();
+      updatePreview();
+    });
+    
+    // Hex input event listeners
+    function isValidHex(hex) {
+      return /^#[0-9A-Fa-f]{6}$/.test(hex);
+    }
+    
+    elements.color1Hex.addEventListener('input', (e) => {
+      let value = e.target.value;
+      if (!value.startsWith('#')) value = '#' + value;
+      e.target.value = value.toUpperCase();
+      if (isValidHex(value)) {
+        state.customColors[0] = value;
+        elements.color1.value = value;
+        updatePreview();
+      }
+    });
+    
+    elements.color2Hex.addEventListener('input', (e) => {
+      let value = e.target.value;
+      if (!value.startsWith('#')) value = '#' + value;
+      e.target.value = value.toUpperCase();
+      if (isValidHex(value)) {
+        state.customColors[1] = value;
+        elements.color2.value = value;
+        updatePreview();
+      }
+    });
+    
+    elements.color3Hex.addEventListener('input', (e) => {
+      let value = e.target.value;
+      if (!value.startsWith('#')) value = '#' + value;
+      e.target.value = value.toUpperCase();
+      if (isValidHex(value)) {
+        state.customColors[2] = value;
+        elements.color3.value = value;
+        updatePreview();
+      }
+    });
+    
+    elements.color4Hex.addEventListener('input', (e) => {
+      let value = e.target.value;
+      if (!value.startsWith('#')) value = '#' + value;
+      e.target.value = value.toUpperCase();
+      if (isValidHex(value)) {
+        state.customColors[3] = value;
+        elements.color4.value = value;
+        updatePreview();
+      }
+    });
+    
+    elements.patternType.addEventListener('change', (e) => {
+      state.patternType = e.target.value;
+      updatePreview();
+    });
+    
+    elements.patternOpacity.addEventListener('input', (e) => {
+      state.patternOpacity = parseInt(e.target.value) / 100;
+      elements.opacityValue.textContent = e.target.value + '%';
+      updatePreview();
+    });
+    
+    // Cover design event listener
+    elements.coverDesign.addEventListener('change', (e) => {
+      state.coverDesign = e.target.value;
+      updateCoverOptions();
+    });
+    
+    // Basic cover color listeners
+    elements.basicCoverColor.addEventListener('input', (e) => {
+      state.basicCoverColor = e.target.value;
+      elements.basicCoverColorText.value = e.target.value.toUpperCase();
+      updateCoverPreview();
+    });
+    
+    elements.basicCoverColorText.addEventListener('input', (e) => {
+      let value = e.target.value;
+      if (!value.startsWith('#')) value = '#' + value;
+      e.target.value = value.toUpperCase();
+      if (/^#[0-9A-Fa-f]{6}$/.test(value)) {
+        state.basicCoverColor = value;
+        elements.basicCoverColor.value = value;
+        updateCoverPreview();
+      }
+    });
+    
+    // Cover image upload listener
+    elements.coverImageUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        handleCoverUpload(file);
+      }
+    });
+    
+    // Cover image drag to reposition
+    let isDraggingCover = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startPosX = 50;
+    let startPosY = 50;
+    
+    elements.coverPreviewContent.addEventListener('mousedown', (e) => {
+      if (state.coverDesign === 'custom' && state.coverImageData) {
+        isDraggingCover = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startPosX = state.coverImagePositionX;
+        startPosY = state.coverImagePositionY;
+        e.preventDefault();
+      }
+    });
+    
+    elements.coverPreviewContent.addEventListener('touchstart', (e) => {
+      if (state.coverDesign === 'custom' && state.coverImageData) {
+        isDraggingCover = true;
+        dragStartX = e.touches[0].clientX;
+        dragStartY = e.touches[0].clientY;
+        startPosX = state.coverImagePositionX;
+        startPosY = state.coverImagePositionY;
+      }
+    }, { passive: true });
+    
+    document.addEventListener('mousemove', (e) => {
+      if (isDraggingCover) {
+        const deltaX = e.clientX - dragStartX;
+        const deltaY = e.clientY - dragStartY;
+        
+        // Convert pixel movement to percentage
+        // Drag right = decrease X% (show more of left side)
+        // Drag down = decrease Y% (show more of top)
+        const sensitivity = 0.8;
+        state.coverImagePositionX = Math.max(0, Math.min(100, startPosX - deltaX * sensitivity));
+        state.coverImagePositionY = Math.max(0, Math.min(100, startPosY - deltaY * sensitivity));
+        
+        elements.coverPreviewContent.style.setProperty('background-position', `${state.coverImagePositionX}% ${state.coverImagePositionY}%`, 'important');
+      }
+    });
+    
+    document.addEventListener('touchmove', (e) => {
+      if (isDraggingCover) {
+        const deltaX = e.touches[0].clientX - dragStartX;
+        const deltaY = e.touches[0].clientY - dragStartY;
+        
+        const sensitivity = 0.8;
+        state.coverImagePositionX = Math.max(0, Math.min(100, startPosX - deltaX * sensitivity));
+        state.coverImagePositionY = Math.max(0, Math.min(100, startPosY - deltaY * sensitivity));
+        
+        elements.coverPreviewContent.style.setProperty('background-position', `${state.coverImagePositionX}% ${state.coverImagePositionY}%`, 'important');
+      }
+    }, { passive: true });
+    
+    document.addEventListener('mouseup', () => {
+      isDraggingCover = false;
+    });
+    
+    document.addEventListener('touchend', () => {
+      isDraggingCover = false;
+    });
+    
+    syncColorInputs(elements.backgroundColor, elements.backgroundColorText, 'backgroundColor');
+    syncColorInputs(elements.pageColor, elements.pageColorText, 'pageColor');
+    syncColorInputs(elements.patternColor, elements.patternColorText, 'patternColor');
+    syncColorInputs(elements.marginColor, elements.marginColorText, 'marginColor');
+    
+    elements.exportBtn.addEventListener('click', handleExport);
+    
+    // Initialize
+    initPresets();
+    initTabLabels();
+    updateCoverOptions();
+    updatePreview();
+  </script>
